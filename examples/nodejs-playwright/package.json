@@ -1,0 +1,14 @@
+{
+  "name": "mengzhen-ai-browser-playwright-examples",
+  "version": "1.0.0",
+  "description": "Official Node.js Playwright automation examples for MengZhen AI Fingerprint Browser Local API",
+  "type": "module",
+  "scripts": {
+    "single": "node open_and_automate.mjs",
+    "parallel": "node batch_parallel_profiles.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.51.0"
+  },
+  "license": "MIT"
+}
