@@ -5,12 +5,13 @@
 <h1 align="center">MengZhen Browser — Official Local API & Automation SDK</h1>
 
 <p align="center">
-  <strong>C++ Dual-Engine Antidetect Sandbox · Pre-Launch Proxy Leak Blocker · Zero-Knowledge Encrypted Cloud Sync · Dual-Stack Local API & MCP Support</strong>
+  <strong>C++ Dual-Engine Sandbox · Zero-Knowledge E2EE Cookie Sync · Blind-Fill 2FA Team Vault · Humanized Multi-Window Synchronizer · Dual-Stack Local API & MCP</strong>
 </p>
 
 <p align="center">
   <a href="https://www.mengzhen.net/en/browser">Official Website</a> •
   <a href="https://www.mengzhen.net/en/downloads">Download Desktop Client</a> •
+  <a href="./docs/en-antidetect-security-architecture.md">Security & Architecture Comparison</a> •
   <a href="./docs/local-api-reference.md">Local API Reference</a> •
   <a href="./docs/dual-stack-api-migration.md">Dual-Stack API Guide</a> •
   <a href="./docs/mcp-ai-agent-guide.md">MCP Integration Guide</a> •
@@ -19,36 +20,27 @@
 
 ---
 
-## Why Teams & Studios Choose MengZhen Browser
+## How MengZhen Solves the 6 Biggest Multi-Account Browser Pain Points
 
-**MengZhen Browser** is a clean, ad-free multi-account security sandbox browser built for e-commerce operators, social media teams, affiliate marketers, and browser automation engineers.
+Built for cross-border e-commerce teams, media buyers, affiliate studios, and automation engineers, **MengZhen Browser** focuses on operational reliability, zero-knowledge asset security, and transparent team pricing:
 
-1. **0.85s Pre-Launch Proxy Disconnect Blocker & Duplicate-IP Alerts**
-   - Verifies proxy tunnel connectivity and exit timezone/locale alignment before opening any browser window—blocking accidental "naked launches" if a proxy drops offline.
-   - Built-in silent local proxy gateway supporting authenticated `SOCKS5` (remote DNS resolution), `HTTP`, and `HTTPS` proxies from any third-party provider with zero OS popups.
-
-2. **Zero-Knowledge Master-Passphrase Cloud Sync & Snapshot Rollback**
-   - Optional client-side Zero-Knowledge E2EE (`PBKDF2 + AES-256-GCM`) keeps encryption keys strictly on your device, paired with multi-device mutex locking and one-click rollback to previous cloud snapshots so sessions and cookies are never lost.
-
-3. **Non-System Drive Sandbox Manager & Per-Window Colored Taskbar Badges**
-   - One-click lossless migration of browser sandboxes from `C:\` to `D:\` / `E:\` drives, plus safe cache cleanup that preserves active login cookies.
-   - Distinct per-window platform colors and large profile numbers on the Windows 10/11 taskbar, with **zero promotional pop-up ads**.
-
-4. **Continuously Updated C++ Dual-Engine Architecture (`Chromium` + `Firefox / Camoufox`)**
-   - Native C++ compilation-layer fingerprint isolation tracking upstream stable releases while allowing legacy accounts to stay permanently pinned to their original engine generation with local rollback backups.
-
-5. **Dual-Stack Local API Compatibility (`GET /start` & `POST /open`)**
-   - Local daemon (`http://127.0.0.1:54388` by default) natively supports both widely used REST conventions for Playwright, Puppeteer, and Selenium over CDP:
-     - **GET Stack**: `GET /api/v1/browser/start`, `GET /api/v1/browser/stop`, `GET /api/v1/browser/active`
-     - **POST Stack**: `POST /api/v1/browser/open`, `POST /api/v1/browser/close`
+| Common Legacy Antidetect Browser Pain Points | MengZhen Browser Engineering Solution |
+| :--- | :--- |
+| **1. Silent proxy drops ("naked launches"), CJK font leaks on US/EU profiles, WebGPU GPU leaks & local ISP DNS leaks** | **0.85s Pre-Launch Blocker & Deep C++ Isolation**: Hard-blocks profile startup if the proxy drops offline; isolates OS fonts, `WebGL / WebGPU` architecture, and `Sec-CH-UA` at the C++ compilation layer; built-in silent proxy gateway enforces `SOCKS5` remote DNS resolution (RFC 1928/1929). |
+| **2. Lost cookies across devices & fear of cloud DB breaches or insider cookie theft** | **Zero-Knowledge Master-Passphrase E2EE**: Optional client-side `PBKDF2 (100k iterations) + AES-256-GCM` encryption where keys never leave your machine—not even MengZhen servers can decrypt your cookies. Includes multi-device mutex locks and one-click snapshot rollback. |
+| **3. Chaotic 30-second 2FA code hunting, rogue extension hijacks & departing staff exporting cookies via F12** | **Blind-Fill 2FA Vault & Anti-Exfiltration RBAC**: Built-in encrypted TOTP vault generates and auto-fills 6-digit 2FA codes inside each window without exposing raw secrets to staff; centralized extension policy blocks rogue add-ons while locking F12 DevTools and plaintext cookie export. |
+| **4. Annoying promotional pop-up ads, 20 identical taskbar icons & bloated `C:\` system drives** | **Zero Pop-up Ads & Disk Manager**: Ad-free workspace; distinct per-window platform colors and large profile numbers on the Windows taskbar; smart detection of `D:\` / `E:\` drives for one-click lossless sandbox migration and cookie-safe cache cleanup. |
+| **5. Robotic window synchronizers clicking identical `(x, y)` coordinates at the exact same millisecond** | **Humanized Staggered Synchronizer**: Built-in `55–220ms` random stagger delay and `±3px` coordinate micro-jitter over CDP, plus per-window differential form filling (each profile types its own unique identity & 2FA code simultaneously). |
+| **6. Expensive per-seat team taxes, sneaky auto-renewal charges & data hostage lockouts on expiry** | **Transparent Anti-Lock-In Billing**: 10 free profiles forever; generous team seats included in base plans; 100% open to any third-party proxy; manual one-time payments with **zero sneaky auto-renewals** and **zero data hostage lockouts** if a plan expires. |
 
 ---
 
-## Quick Start (Playwright + Local API)
+## Dual-Stack Local API Compatibility (`GET /start` & `POST /open`)
 
-1. Download and install the client from [MengZhen Downloads](https://www.mengzhen.net/en/downloads) (includes 10 permanent free isolated profiles).
-2. Sign in, create a profile, and copy its **Serial Number** (e.g., `1`) or **Profile ID**.
-3. Connect with Playwright over CDP:
+MengZhen's local daemon (`http://127.0.0.1:54388` by default) natively supports both widely used REST conventions for Playwright, Puppeteer, and Selenium over CDP—allowing existing scripts to connect by simply changing the local port:
+
+- **GET Stack**: `GET /api/v1/browser/start`, `GET /api/v1/browser/stop`, `GET /api/v1/browser/active`
+- **POST Stack**: `POST /api/v1/browser/open`, `POST /api/v1/browser/close`
 
 ```javascript
 import { chromium } from 'playwright-core';
@@ -69,7 +61,7 @@ console.log('Page Title:', await page.title());
 await browser.close();
 ```
 
-See [`examples/nodejs-playwright/`](./examples/nodejs-playwright/) and [`examples/python-playwright/`](./examples/python-playwright/) for runnable scripts.
+See [`docs/en-antidetect-security-architecture.md`](./docs/en-antidetect-security-architecture.md), [`examples/nodejs-playwright/`](./examples/nodejs-playwright/), and [`examples/python-playwright/`](./examples/python-playwright/) for deep technical details and runnable scripts.
 
 ---
 

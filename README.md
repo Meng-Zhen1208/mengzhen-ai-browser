@@ -5,46 +5,43 @@
 <h1 align="center">梦真AI浏览器 (MengZhen Browser) — 官方 Local API & 自动化开发套件</h1>
 
 <p align="center">
-  <strong>C++ 双物理引擎防关联沙盒 · 开窗前 0.85 秒防断网裸奔自检 · 零知识加密云同步 · 双栈标准 Local API & MCP 智能体接入</strong>
+  <strong>C++ 双物理引擎防关联沙盒 · 本机主密码零知识加密 · 2FA 保险箱盲填防飞单 · 拟人错峰同步器 · 双栈标准 Local API & MCP 接入</strong>
 </p>
 
 <p align="center">
   <a href="https://www.mengzhen.net/browser">官方网站</a> •
   <a href="https://www.mengzhen.net/downloads">免费下载客户端</a> •
+  <a href="./docs/multi-account-security-checklist.md">多账号防关联避坑与选型表</a> •
   <a href="./docs/local-api-reference.md">Local API 接口文档</a> •
-  <a href="./docs/dual-stack-api-migration.md">双栈接口平滑接入指南</a> •
-  <a href="./docs/mcp-ai-agent-guide.md">MCP 智能体接入指南</a> •
+  <a href="./docs/dual-stack-api-migration.md">双栈接口平滑接入</a> •
+  <a href="./docs/mcp-ai-agent-guide.md">MCP 智能体接入</a> •
   <a href="./README_EN.md">English</a>
 </p>
 
 ---
 
-## 核心工程特性（直击多账号团队高频痛点）
+## 为什么老卖家与技术工作室转向梦真浏览器？（6 大反痛点工程设计）
 
-**梦真AI浏览器** 是面向跨境电商多店铺运营、海外社媒团队与自动化技术工作室打造的安全沙盒多账号浏览器，专注于**纯净、稳定、防误操作与高性价比团队协同**：
+**梦真AI浏览器** 面向跨境电商多店铺矩阵、海外社媒投放团队与自动化技术工作室打造。我们不堆砌营销弹窗，也不搞隐形收费套路，而是从底层逐一解决多账号从业者最头疼的 **6 大真实痛点**：
 
-### 1. 开窗前 0.85 秒断网硬拦截 + 代理查重预警（告别裸奔毁号）
-- 每次启动环境前在本地毫秒级核验代理隧道连通性与出口时区/语言一致性；**代理一旦掉线或超时立即硬阻断启动**，杜绝页面裸奔暴露本机网络特征。
-- 内置 **本地静默代理转发网关（零系统认证弹窗）**，原生支持带账密 `SOCKS5`（RFC 1928/1929 远程 DNS 解析防泄露）、`HTTP`、`HTTPS` 独立代理，自由适配任意第三方代理服务商，支持企业 IP 池重复绑定智能预警。
+| 传统多账号工具常见痛点 | 梦真AI浏览器底层工程解法 |
+| :--- | :--- |
+| **1. 代理暗中掉线没拦住，开窗“裸奔”或漏中文字体 / WebGPU / 本地 DNS** | **【零裸奔】** 开窗前 **0.85 秒**本地硬核验代理连通性与时区一致性（断连立即阻断启动）；C++ 编译层阻断跨系统中文字体越界、对齐 `WebGL / WebGPU` 显卡架构；本地静默网关支持 `SOCKS5` 远程 DNS 解析（RFC 1928/1929），零本地运营商 DNS 泄露。 |
+| **2. 云同步莫名“丢 Cookie”，或担心云端数据库泄露/内部人员查看明文资产** | **【零泄密】** 支持开启 **本机主密码零知识端到端加密（`PBKDF2 10万次迭代 + AES-256-GCM`）**，派生密钥永不出本机，连官方服务器也无法解密任何一条 Cookie；运行中定时落盘会话，支持**多端并发互斥锁**与**历史快照一键回滚上一版**。 |
+| **3. 登录弹 2FA 验证码要翻手机/喊老板，员工乱装野插件或按 F12 偷走店铺 Cookie** | **【防飞单】** 内置**本窗加密保险箱自动算 2FA 动态码一键盲填**（员工可正常登号过二步验证，但看不见、带不走原始 2FA 密钥）；主账号云端统一分发扩展插件，支持对子账号**物理禁用 F12、隐藏明文密码并禁止导出明文 Cookie**。 |
+| **4. 满屏促销“牛皮癣”弹窗广告、任务栏十几个相同图标切错号、C 盘被缓存塞爆** | **【真顺手】** **0 营销弹窗广告**清爽工作台；Windows 10/11 任务栏底层生成**一窗一专属平台色 + 大字号编号独立图标**；自带磁盘管家，智能识别非系统盘**一键无损将沙盒从 C 盘迁至 D/E 盘**，支持保留登录态专清垃圾缓存。 |
+| **5. 传统同步器同毫秒同坐标死板点击触发群控风控，且无法给各窗口填不同资料** | **【不机械】** 多窗拟真同步器默认内置 **`55~220ms` 随机错峰延迟与 `±3px` 坐标微抖动**，走底层 CDP 通道不丢中文输入，并支持**「一窗一档」差异化自动填入各窗口专属身份资料与各自独立的 2FA 验证码**。 |
+| **6. 按员工子账号收昂贵“人头税”、默认暗开自动扣费、套餐到期锁死绑架数据** | **【反套路】** 10 窗永久免费；付费套餐**自带充足员工子账号席位**（同规模团队成本省一半以上）；100% 开放自由配置任意第三方代理；**全渠道 0 自动续费暗扣陷阱**，套餐到期温和回落保留账号档案，绝不锁死绑架客户资产。 |
 
-### 2. 本机主密码零知识加密云同步 + 历史快照一键回滚（告别丢 Cookie 与云端泄密焦虑）
-- 支持启用 **本机主密码端到端加密（Zero-Knowledge E2EE，`PBKDF2 + AES-256-GCM`）**，派生密钥全程不出本机，云端服务器仅存储密文快照。
-- 运行期间自动提取落盘最新会话状态，配备**多设备并发运行互斥锁**与**云同步历史快照回滚上一版**机制，彻底规避异地双开覆盖与同步异常丢登录态。
+---
 
-### 3. 自带磁盘管家与纯净多开体验（告别 C 盘爆满、弹窗广告与切错窗口）
-- **0 营销弹窗广告**：纯净办公工作台，无任何充值或推广弹窗打扰。
-- **一键无损迁移非系统盘**：支持一键将环境沙盒目录从 C 盘无损迁至 D/E 盘，并支持**保留登录 Cookie 专清图片视频冗余缓存**。
-- **Windows 任务栏一窗一彩色大编号图标**：底层分配独立应用标识，按业务平台生成高辨识度配色与大字号序号图标，同时开数十个窗口在任务栏独立排列一眼分清。
+## 原生兼容行业双栈 Local API 协议 & MCP 多窗口控制
 
-### 4. C++ 双物理引擎底座 + 团队子账号防泄密锁
-- 深入 **多世代 Chromium + Firefox (Camoufox) C++ 编译底层** 隔离硬件与渲染特征，持续同步官方主线最新稳定版本，同时支持**存量老店铺永久锁定原代内核**（升级前自动保留本地双备份可一键回退）。
-- 套餐自带充足员工子账号配额，支持按分组或单环境精细授权，并可从内核层对员工**隐藏账密、禁止导出明文 Cookie、禁用 F12 开发者工具**。
+本地守护服务默认监听 `http://127.0.0.1:54388`，同时原生支持业界两套主流标准 REST 协议，既有 Playwright / Puppeteer / Selenium 自动化脚本**仅需修改本地端口号即可无缝运行**：
 
-### 5. 原生兼容行业双栈 Local API 协议 & MCP 多窗口控制
-- 本地守护服务默认监听 `http://127.0.0.1:54388`，同时原生支持以下两套主流标准协议，存量自动化脚本仅需修改本地端口号即可无缝运行：
-  - **协议栈 A（GET 规范）**：`GET /api/v1/browser/start`、`GET /api/v1/browser/stop`、`GET /api/v1/browser/active`
-  - **协议栈 B（POST 规范）**：`POST /api/v1/browser/open`、`POST /api/v1/browser/close`
-- 一键拉起独立沙盒窗口并返回标准 **CDP WebSocket (`wsEndpoint`)** 与调试端口，无缝对接 **Playwright / Puppeteer / Selenium** 及本地 **MCP（Model Context Protocol）** 客户端。
+- **协议栈 A（GET 规范）**：`GET /api/v1/browser/start`、`GET /api/v1/browser/stop`、`GET /api/v1/browser/active`
+- **协议栈 B（POST 规范）**：`POST /api/v1/browser/open`、`POST /api/v1/browser/close`
+- **原生 MCP 智能体协议**：支持一键绑定 Claude Desktop、Cursor 等本机 AI 客户端，走后台 CDP 虚拟输入静默并发辅助多窗口作业，绝不抢占物理鼠标。
 
 ---
 
@@ -122,13 +119,15 @@ with sync_playwright() as p:
 
 ---
 
-## 仓库目录结构
+## 技术文档与实战指南目录
 
-| 目录 / 文件 | 说明 |
+| 文档 / 目录 | 核心内容 |
 | :--- | :--- |
-| [`docs/local-api-reference.md`](./docs/local-api-reference.md) | 本地 RPA Local API 双栈接口、参数、鉴权头与返回结构说明 |
-| [`docs/dual-stack-api-migration.md`](./docs/dual-stack-api-migration.md) | 存量自动化脚本双栈协议平滑接入与 CSV/Excel 环境批量导入指南 |
-| [`docs/mcp-ai-agent-guide.md`](./docs/mcp-ai-agent-guide.md) | MCP 协议接入指南：连接本机 AI 客户端静默并发辅助多窗口作业 |
+| [`docs/multi-account-security-checklist.md`](./docs/multi-account-security-checklist.md) | **跨境多账号防关联避坑与选型指南**：深度拆解丢 Cookie、WebGPU/中文字体穿帮、2FA 飞单与 C 盘爆满的底层根因与核验标准 |
+| [`docs/en-antidetect-security-architecture.md`](./docs/en-antidetect-security-architecture.md) | **English Architecture Guide**: Zero-Knowledge E2EE Cookie Sync, C++ Dual-Engine Isolation & Non-Robotic Multi-Window Control |
+| [`docs/local-api-reference.md`](./docs/local-api-reference.md) | 本地 RPA Local API 双栈接口、参数、鉴权头与返回结构完整参考 |
+| [`docs/dual-stack-api-migration.md`](./docs/dual-stack-api-migration.md) | 既有自动化脚本双栈协议 1 分钟平滑接入与 CSV/Excel 环境批量导入指南 |
+| [`docs/mcp-ai-agent-guide.md`](./docs/mcp-ai-agent-guide.md) | MCP 协议接入指南：如何用本机 AI 智能体后台静默并发操控多窗口 |
 | [`examples/nodejs-playwright/`](./examples/nodejs-playwright/) | Node.js + Playwright 单窗接管与多窗口并发自动化示例 |
 | [`examples/python-playwright/`](./examples/python-playwright/) | Python + Playwright `GET /start` 与 `POST /open` 双协议示例 |
 
