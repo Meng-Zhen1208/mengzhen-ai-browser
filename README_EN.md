@@ -1,7 +1,7 @@
 # MengZhen AI Browser — Official Local API & MCP Automation SDK
 
 <p align="center">
-  <strong>C++ Source-Level Chromium 144 Antidetect Kernel · Native MCP Multi-Window AI Agent Control · Drop-in AdsPower & BitBrowser Local API Compatibility</strong>
+  <strong>17 C++ Antidetect Kernels (Chromium 130–158 + Firefox Camoufox 152/158) · Native MCP Multi-Window AI Agent Control · Drop-in AdsPower & BitBrowser Local API Compatibility</strong>
 </p>
 
 <p align="center">
@@ -21,9 +21,10 @@
 
 ### Key Highlights for Developers & Studios
 
-1. **C++ Native Antidetect Chromium 144 Kernel**
-   - Hardware and browser fingerprints (`Canvas 2D`, `WebGL`, `AudioContext`, `ClientRects`, font enumeration, CPU cores, RAM, `User-Agent`, `Sec-CH-UA` Client Hints, timezone, locale, and `WebRTC` IP leak protection) are isolated natively at the **C++ compilation layer** rather than fragile JavaScript monkey-patching.
-   - Built-in **silent local proxy gateway** supporting authenticated `SOCKS5` (with RFC 1928/1929 remote DNS resolution to prevent DNS leaks), `HTTP`, and `HTTPS` proxies with zero OS auth popups.
+1. **Dual-Engine 17-Kernel C++ Antidetect Matrix (`Chromium 130–158` + `Camoufox 152/158`)**
+   - **15 Generations of Zero-JS C++ Chromium Kernels (`130` through latest `158`)**: Pre-bundles **Chromium 158** as the default for new profiles while offering 15 distinct major generations (`130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158`). Supports **1:1 generation locking** for migrated legacy store accounts (preventing sudden UA/TLS fingerprint shifts) and **multi-generation mixing** across large 500+ profile matrices, complete with managed kernel upgrades and local backup rollback.
+   - **Heterogeneous Firefox Gecko C++ Engine (`Camoufox 158` & `Camoufox 152`)**: Provides non-Chromium NSS TLS JA4 handshakes, HTTP/2 frame ordering, and SpiderMonkey execution stacks for strict anti-bot targets.
+   - Hardware and browser fingerprints (`Canvas 2D`, `WebGL / WebGPU`, `AudioContext`, CSS `@media` viewport metrics, font enumeration, CPU/RAM, `Sec-CH-UA` Client Hints, and `WebRTC` leak protection) are isolated natively at the **C++ compilation layer** alongside a built-in silent `SOCKS5/HTTP/HTTPS` proxy gateway with remote DNS leak prevention.
 
 2. **Drop-in Local API Compatibility (AdsPower & BitBrowser Dual-Stack)**
    - Migrate hundreds of existing Playwright, Puppeteer, or Selenium scripts **without rewriting endpoint logic**.

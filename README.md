@@ -1,7 +1,7 @@
 # 梦真AI浏览器 (MengZhen AI Browser) — 官方 Local API & MCP 自动化开发套件
 
 <p align="center">
-  <strong>C++ 源码级 Chromium 144 反指纹内核 · 原生 MCP 多窗口 AI 并发操控 · 零代码兼容 AdsPower & 比特浏览器 Local API</strong>
+  <strong>Chromium 130–158 全世代 15 核 + Firefox Camoufox 异构双引擎（17 大 C++ 物理内核） · 原生 MCP 多窗口 AI 并发操控 · 零代码兼容 AdsPower & 比特 Local API</strong>
 </p>
 
 <p align="center">
@@ -21,10 +21,10 @@
 
 相比传统仅做“环境隔离”的指纹浏览器，梦真AI浏览器从底层重构了三大核心生产力：
 
-### 1. C++ 编译层原生反指纹内核（`fingerprint-chromium v144`）
-- 摒弃易被前端探针识破的 JS 注入篡改，在 **Chromium 144 C++ 源码编译层** 原生接管 `Canvas 2D`、`WebGL`、`AudioContext`、`ClientRects`、系统字体枚举、CPU 核数、物理内存、`User-Agent` 与 `Sec-CH-UA` 客户端提示头、时区、语言及 `WebRTC` 防本地 IP 泄露。
-- 内置 **本地静默代理转发网关（零系统认证弹窗）**，原生支持带账密的 `SOCKS5`（RFC 1928/1929 远程 DNS 解析防泄露）、`HTTP`、`HTTPS` 独立住宅代理，自动匹配出口 IP 国家与时区。
-- 轻松通过 `Pixelscan`、`BrowserLeaks`、`CreepJS`、`Whoer` 等主流硬件指纹与网络一致性检测。
+### 1. 双引擎 17 大 C++ 物理内核矩阵（`Chromium 130–158` + `Camoufox 152/158`）
+- **最新 `Chromium 158` 默认随包预装，跨 15 个世代（130 ~ 158）全覆盖**：内置 `130 / 132 / 134 / 136 / 138 / 140 / 142 / 144 / 146 / 148 / 150 / 152 / 154 / 156 / 158` 共 **15 个 v5 纯血零 JS 注入 C++ 物理内核**。新建环境默认采用最新 `Chromium 158`，存量老店铺跨平台迁入支持 **1:1 原代锁核**（保持原大版本与 BoringSSL TLS 握手特征零突变，避免升级触发二次验证），百窗大矩阵支持 **跨代物理混排** 打散内核集中度，并提供受管版本升级与本地备份回滚。
+- **异构双物理底座（内置 `Camoufox 158 / 152` Firefox Gecko C++ 内核）**：除 Chromium 家族外，额外提供基于 Firefox Gecko C++ 底层重构的 `Camoufox 152` 与 `Camoufox 158` 异构引擎，具备与 Chromium 截然不同的 NSS TLS JA4 握手、HTTP/2 帧序与 SpiderMonkey 执行栈，专攻高敏反爬风控站点。
+- **纯血编译层防关联 + 静默代理网关**：在 C++ 源码编译层原生接管 `Canvas 2D`（6 路原始 PNG 零差异）、`WebGL / WebGPU`、`AudioContext` 整数采样声纹、CSS `@media` 硬件视口、系统字体、CPU/内存、`Sec-CH-UA` 及 `WebRTC` 防泄露；内置零弹窗 `SOCKS5`（远程 DNS 解析防泄露）/ `HTTP` / `HTTPS` 代理隧道，轻松通过 `Pixelscan`、`BrowserLeaks`、`CreepJS`、`Whoer` 等严苛检测。
 
 ### 2. 一句话 AI 毫秒级并发操控多窗口（原生支持 MCP 协议）
 - 内置 **MCP（Model Context Protocol）多窗口并发引擎**，可直接接入 Claude Desktop、Cursor、Antigravity 等主流 AI 客户端，也可在工作台内用自然语言直接下达指令。
@@ -116,7 +116,7 @@ with sync_playwright() as p:
     browser = p.chromium.connect_over_cdp(ws_endpoint)
     page = browser.contexts[0].pages[0]
     page.goto("https://pixelscan.net")
-    print("Connected to MengZhen Chromium 144 Profile:", page.title())
+    print("Connected to MengZhen Chromium 158 Profile:", page.title())
 ```
 
 ---
