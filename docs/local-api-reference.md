@@ -151,3 +151,26 @@ X-Api-Key: <LocalApiToken>
   "success": true
 }
 ```
+
+---
+
+## 四、 高阶增强能力：高并发平滑排队与仿真人逐字敲击
+
+### 1. 高并发冷启动自动平滑排队（零 `429 Too Many Requests` 报错）
+不同于传统本地接口人为限制“每秒 1 次调用”并抛出 `429` 中断脚本，梦真本地守护引擎内置**自适应冷启动并发排队池**（按本机 CPU 核心数自动调节同时冷启动进程数）。即便多线程脚本在同一秒并发请求启动 30 个不同窗口，所有 HTTP 请求也会在本地队列中平滑分批拉起并依次返回 `ws` 地址，既不抛 429 错误，也不压垮电脑内存。
+
+### 2. 仿真人逐字敲击输入 — `POST /api/v1/browser/human-type`
+针对前端禁用 `Ctrl+V` 粘贴事件（`onpaste`）或校验键盘击键间隔的登录框与支付绑卡表单，可调用本接口按真人 `35~85ms` 随机击键节奏逐字敲入自定义文本或本窗保险箱密码（无需暴露明文密码）：
+
+```http
+POST http://127.0.0.1:54388/api/v1/browser/human-type
+Content-Type: application/json
+X-Api-Key: <LocalApiToken>
+
+{
+  "id": "profile_uuid_or_id",
+  "source": "custom",
+  "text": "YourComplexString#2027"
+}
+```
+> `source` 可选 `"custom"`（敲入 `text` 字段内容）、`"vault_password"`（盲敲本窗保险箱登录密码）、`"vault_account"` 或 `"totp"`。
