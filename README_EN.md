@@ -1,50 +1,53 @@
-# MengZhen AI Browser — Official Local API & MCP Automation SDK
+<p align="center">
+  <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen Browser Logo" />
+</p>
+
+<h1 align="center">MengZhen Browser — Official Local API & Automation SDK</h1>
 
 <p align="center">
-  <strong>17 C++ Antidetect Kernels (Chromium 130–158 + Firefox Camoufox 152/158) · Native MCP Multi-Window AI Agent Control · Drop-in AdsPower & BitBrowser Local API Compatibility</strong>
+  <strong>C++ Dual-Engine Antidetect Sandbox · Pre-Launch Proxy Leak Blocker · Zero-Knowledge Encrypted Cloud Sync · Dual-Stack Local API & MCP Support</strong>
 </p>
 
 <p align="center">
   <a href="https://www.mengzhen.net/en/browser">Official Website</a> •
   <a href="https://www.mengzhen.net/en/downloads">Download Desktop Client</a> •
   <a href="./docs/local-api-reference.md">Local API Reference</a> •
-  <a href="./docs/migration-from-adspower-bitbrowser.md">Migration Guide</a> •
-  <a href="./docs/mcp-ai-agent-guide.md">MCP AI Agent Guide</a> •
+  <a href="./docs/dual-stack-api-migration.md">Dual-Stack API Guide</a> •
+  <a href="./docs/mcp-ai-agent-guide.md">MCP Integration Guide</a> •
   <a href="./README.md">简体中文</a>
 </p>
 
 ---
 
-## Overview
+## Why Teams & Studios Choose MengZhen Browser
 
-**MengZhen AI Browser** is a next-generation multi-account antidetect fingerprint browser engineered for global e-commerce teams, social media matrix operators (TikTok, WhatsApp, Facebook, Amazon, Shopee), affiliate marketers, and RPA automation studios.
+**MengZhen Browser** is a clean, ad-free multi-account security sandbox browser built for e-commerce operators, social media teams, affiliate marketers, and browser automation engineers.
 
-### Key Highlights for Developers & Studios
+1. **0.85s Pre-Launch Proxy Disconnect Blocker & Duplicate-IP Alerts**
+   - Verifies proxy tunnel connectivity and exit timezone/locale alignment before opening any browser window—blocking accidental "naked launches" if a proxy drops offline.
+   - Built-in silent local proxy gateway supporting authenticated `SOCKS5` (remote DNS resolution), `HTTP`, and `HTTPS` proxies from any third-party provider with zero OS popups.
 
-1. **Dual-Engine 17-Kernel C++ Antidetect Matrix (`Chromium 130–158` + `Camoufox 152/158`)**
-   - **15 Generations of Zero-JS C++ Chromium Kernels (`130` through latest `158`)**: Pre-bundles **Chromium 158** as the default for new profiles while offering 15 distinct major generations (`130, 132, 134, 136, 138, 140, 142, 144, 146, 148, 150, 152, 154, 156, 158`). Supports **1:1 generation locking** for migrated legacy store accounts (preventing sudden UA/TLS fingerprint shifts) and **multi-generation mixing** across large 500+ profile matrices, complete with managed kernel upgrades and local backup rollback.
-   - **Heterogeneous Firefox Gecko C++ Engine (`Camoufox 158` & `Camoufox 152`)**: Provides non-Chromium NSS TLS JA4 handshakes, HTTP/2 frame ordering, and SpiderMonkey execution stacks for strict anti-bot targets.
-   - Hardware and browser fingerprints (`Canvas 2D`, `WebGL / WebGPU`, `AudioContext`, CSS `@media` viewport metrics, font enumeration, CPU/RAM, `Sec-CH-UA` Client Hints, and `WebRTC` leak protection) are isolated natively at the **C++ compilation layer** alongside a built-in silent `SOCKS5/HTTP/HTTPS` proxy gateway with remote DNS leak prevention.
+2. **Zero-Knowledge Master-Passphrase Cloud Sync & Snapshot Rollback**
+   - Optional client-side Zero-Knowledge E2EE (`PBKDF2 + AES-256-GCM`) keeps encryption keys strictly on your device, paired with multi-device mutex locking and one-click rollback to previous cloud snapshots so sessions and cookies are never lost.
 
-2. **Drop-in Local API Compatibility (AdsPower & BitBrowser Dual-Stack)**
-   - Migrate hundreds of existing Playwright, Puppeteer, or Selenium scripts **without rewriting endpoint logic**.
-   - MengZhen's local daemon (`http://127.0.0.1:54388` by default) natively supports both:
-     - **AdsPower-style endpoints**: `GET /api/v1/browser/start`, `GET /api/v1/browser/stop`, `GET /api/v1/browser/active`
-     - **BitBrowser-style endpoints**: `POST /api/v1/browser/open`, `POST /api/v1/browser/close`
+3. **Non-System Drive Sandbox Manager & Per-Window Colored Taskbar Badges**
+   - One-click lossless migration of browser sandboxes from `C:\` to `D:\` / `E:\` drives, plus safe cache cleanup that preserves active login cookies.
+   - Distinct per-window platform colors and large profile numbers on the Windows 10/11 taskbar, with **zero promotional pop-up ads**.
 
-3. **Native MCP (Model Context Protocol) Multi-Window AI Execution**
-   - Drive 10+ isolated fingerprint windows **concurrently in milliseconds** via natural language or AI coding/agent tools (Claude Desktop, Cursor, Antigravity) over background CDP virtual input—never hijacking your physical mouse or launching plain system Chrome.
-   - Built-in enterprise guardrails: blocks unauthorized cookie exports, protects local 2FA TOTP vaults, and pauses before high-risk financial/publishing actions.
+4. **Continuously Updated C++ Dual-Engine Architecture (`Chromium` + `Firefox / Camoufox`)**
+   - Native C++ compilation-layer fingerprint isolation tracking upstream stable releases while allowing legacy accounts to stay permanently pinned to their original engine generation with local rollback backups.
 
-4. **End-to-End Encrypted Cloud Sync & Team Permissions**
-   - `AES-256-GCM` (`ZWP1`) encrypted profile snapshots keep cookies and sessions synchronized across devices with profile mutex locking and fine-grained sub-account permissions.
+5. **Dual-Stack Local API Compatibility (`GET /start` & `POST /open`)**
+   - Local daemon (`http://127.0.0.1:54388` by default) natively supports both widely used REST conventions for Playwright, Puppeteer, and Selenium over CDP:
+     - **GET Stack**: `GET /api/v1/browser/start`, `GET /api/v1/browser/stop`, `GET /api/v1/browser/active`
+     - **POST Stack**: `POST /api/v1/browser/open`, `POST /api/v1/browser/close`
 
 ---
 
 ## Quick Start (Playwright + Local API)
 
-1. Download and install the client from [MengZhen Downloads](https://www.mengzhen.net/en/downloads).
-2. Sign in, create a browser profile, and copy its **Profile ID** or **Serial Number** (e.g., `1`).
+1. Download and install the client from [MengZhen Downloads](https://www.mengzhen.net/en/downloads) (includes 10 permanent free isolated profiles).
+2. Sign in, create a profile, and copy its **Serial Number** (e.g., `1`) or **Profile ID**.
 3. Connect with Playwright over CDP:
 
 ```javascript
@@ -53,7 +56,6 @@ import { chromium } from 'playwright-core';
 const BASE_URL = process.env.MZ_LOCAL_API || 'http://127.0.0.1:54388';
 const API_TOKEN = process.env.MZ_API_TOKEN || '';
 
-// AdsPower-compatible GET /api/v1/browser/start?serial_number=1
 const res = await fetch(`${BASE_URL}/api/v1/browser/start?serial_number=1`, {
   headers: API_TOKEN ? { 'X-Api-Key': API_TOKEN } : {},
 });
@@ -67,7 +69,7 @@ console.log('Page Title:', await page.title());
 await browser.close();
 ```
 
-See [`examples/nodejs-playwright/`](./examples/nodejs-playwright/) and [`examples/python-playwright/`](./examples/python-playwright/) for complete working scripts.
+See [`examples/nodejs-playwright/`](./examples/nodejs-playwright/) and [`examples/python-playwright/`](./examples/python-playwright/) for runnable scripts.
 
 ---
 

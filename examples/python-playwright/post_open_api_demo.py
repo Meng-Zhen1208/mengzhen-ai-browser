@@ -1,13 +1,12 @@
 """
-梦真AI浏览器 (MengZhen AI Browser) — 比特浏览器 (BitBrowser) 兼容接口 Python + Playwright 示例
+梦真AI浏览器 (MengZhen Browser) — POST /api/v1/browser/open 协议栈 Python + Playwright 示例
 官网: https://www.mengzhen.net/browser
 
-原有比特浏览器 Python 脚本可复用 POST /api/v1/browser/open 与 /api/v1/browser/close 结构无缝迁移。
 用法:
     pip install -r requirements.txt
     set MZ_API_TOKEN=你的LocalApiToken
     set MZ_PROFILE_ID=你的环境ID
-    python bitbrowser_compatible_demo.py
+    python post_open_api_demo.py
 """
 
 import os

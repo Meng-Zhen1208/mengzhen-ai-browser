@@ -1,13 +1,12 @@
 """
-梦真AI浏览器 (MengZhen AI Browser) — AdsPower 兼容接口 Python + Playwright 示例
+梦真AI浏览器 (MengZhen Browser) — GET /api/v1/browser/start 协议栈 Python + Playwright 示例
 官网: https://www.mengzhen.net/browser
 
-原有 AdsPower Python 自动化脚本只需把端口改为 54388 即可直接运行。
 用法:
     pip install -r requirements.txt
     set MZ_API_TOKEN=你的LocalApiToken
     set MZ_SERIAL=1
-    python adspower_compatible_demo.py
+    python get_start_api_demo.py
 """
 
 import os
@@ -22,7 +21,7 @@ SERIAL_NUMBER = os.getenv("MZ_SERIAL", "1")
 def main() -> None:
     headers = {"X-Api-Key": API_TOKEN} if API_TOKEN else {}
 
-    print(f"[1/3] 正在启动 #{SERIAL_NUMBER} 号梦真防关联指纹窗口...")
+    print(f"[1/3] 正在启动 #{SERIAL_NUMBER} 号梦真防关联窗口...")
     resp = requests.get(
         f"{BASE_URL}/api/v1/browser/start",
         params={"serial_number": SERIAL_NUMBER},

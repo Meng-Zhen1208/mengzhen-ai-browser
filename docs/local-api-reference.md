@@ -1,6 +1,6 @@
 # 梦真AI浏览器 Local API 接口参考文档 (Local API Reference)
 
-梦真AI浏览器桌面客户端启动后，本地守护服务默认监听 `http://127.0.0.1:54388`（可通过环境变量 `ZHIWEN_LOCAL_CORE_PORT` 自定义端口），无需经过云端中转即可在本地直接拉起、查询和关闭独立的 `Chromium 130~158` 多世代 C++ 防关联指纹环境，并返回标准 CDP WebSocket 调试地址。
+梦真AI浏览器桌面客户端启动后，本地守护服务默认监听 `http://127.0.0.1:54388`（可通过环境变量 `ZHIWEN_LOCAL_CORE_PORT` 自定义端口），无需经过云端中转即可在本地直接拉起、查询和关闭独立的 C++ 防关联指纹环境，并返回标准 CDP WebSocket 调试地址。
 
 - 官方网站：[https://www.mengzhen.net/browser](https://www.mengzhen.net/browser)
 - 客户端下载：[https://www.mengzhen.net/downloads](https://www.mengzhen.net/downloads)
@@ -33,63 +33,9 @@
 
 ---
 
-## 二、 比特浏览器（BitBrowser）兼容接口
+## 二、 协议栈 A — `GET /api/v1/browser/*` 规范
 
-### 1. 启动环境 — `POST /api/v1/browser/open`
-
-启动指定 ID 的防关联环境（自动挂载该环境绑定的 SOCKS5/HTTP/HTTPS 代理隧道与云端最新快照），返回 CDP WebSocket 地址。
-
-**请求示例：**
-```http
-POST http://127.0.0.1:54388/api/v1/browser/open
-Content-Type: application/json
-X-Api-Key: <LocalApiToken>
-
-{
-  "id": "profile_uuid_or_id"
-}
-```
-
-**成功响应（`HTTP 200`）：**
-```json
-{
-  "success": true,
-  "data": {
-    "id": "profile_uuid_or_id",
-    "ws": "ws://127.0.0.1:59231/devtools/browser/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
-    "http": "127.0.0.1:59231",
-    "pid": 18420
-  }
-}
-```
-
-### 2. 关闭环境 — `POST /api/v1/browser/close`
-
-安全关闭指定环境并触发加密会话快照保存。
-
-**请求示例：**
-```http
-POST http://127.0.0.1:54388/api/v1/browser/close
-Content-Type: application/json
-X-Api-Key: <LocalApiToken>
-
-{
-  "id": "profile_uuid_or_id"
-}
-```
-
-**成功响应（`HTTP 200`）：**
-```json
-{
-  "success": true
-}
-```
-
----
-
-## 三、 AdsPower 兼容接口
-
-适合原先基于 AdsPower Local API 构建自动化脚本的工作室无缝切换。支持按环境 `user_id` 或窗口序号 `serial_number`（如 `1`、`2`）直接调用。
+支持按环境唯一 `user_id` 或客户端列表显示的窗口序号 `serial_number`（如 `1`、`2`）直接调用。
 
 ### 1. 启动环境 — `GET /api/v1/browser/start`
 
@@ -151,3 +97,57 @@ curl -H "X-Api-Key: <LocalApiToken>" \
   }
   ```
 - 不传参数时，返回本机当前所有运行中环境的状态集合。
+
+---
+
+## 三、 协议栈 B — `POST /api/v1/browser/*` 规范
+
+### 1. 启动环境 — `POST /api/v1/browser/open`
+
+启动指定 ID 的防关联环境（自动挂载该环境绑定的 SOCKS5/HTTP/HTTPS 代理隧道与云端最新快照），返回 CDP WebSocket 地址。
+
+**请求示例：**
+```http
+POST http://127.0.0.1:54388/api/v1/browser/open
+Content-Type: application/json
+X-Api-Key: <LocalApiToken>
+
+{
+  "id": "profile_uuid_or_id"
+}
+```
+
+**成功响应（`HTTP 200`）：**
+```json
+{
+  "success": true,
+  "data": {
+    "id": "profile_uuid_or_id",
+    "ws": "ws://127.0.0.1:59231/devtools/browser/xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+    "http": "127.0.0.1:59231",
+    "pid": 18420
+  }
+}
+```
+
+### 2. 关闭环境 — `POST /api/v1/browser/close`
+
+安全关闭指定环境并触发加密会话快照保存。
+
+**请求示例：**
+```http
+POST http://127.0.0.1:54388/api/v1/browser/close
+Content-Type: application/json
+X-Api-Key: <LocalApiToken>
+
+{
+  "id": "profile_uuid_or_id"
+}
+```
+
+**成功响应（`HTTP 200`）：**
+```json
+{
+  "success": true
+}
+```
