@@ -1,6 +1,6 @@
-# MCP 协议接入指南：用 AI Agent 毫秒级并发操控多指纹窗口
+# 指纹浏览器 MCP 协议接入指南：用 AI Agent 毫秒级并发操控梦真AI浏览器多指纹窗口
 
-**梦真AI浏览器** 原生内置了面向防关联多账号场景深度优化的 **MCP（Model Context Protocol）服务**，让 Claude Desktop、Cursor、Windsurf、Antigravity 等 AI 智能体能够安全、静默、并发地操控本机防关联店铺窗口。
+**梦真AI浏览器（C++ 双核防关联指纹浏览器）** 原生内置了面向防关联多账号场景深度优化的 **MCP（Model Context Protocol）服务**，让 Claude Desktop、Cursor、Windsurf、Antigravity 等 AI 智能体能够安全、静默、并发地操控本机防关联店铺窗口。
 
 ---
 
@@ -39,7 +39,7 @@
 
 ## 三、 一键接入主流 AI 客户端
 
-1. 下载并打开 [梦真AI浏览器桌面客户端](https://www.mengzhen.net/downloads)。
+1. 下载并打开 [梦真AI浏览器（防关联指纹浏览器桌面客户端）](https://www.mengzhen.net/downloads)（产品详情见 [梦真AI防关联指纹浏览器官网](https://www.mengzhen.net/browser)）。
 2. 进入客户端 **「AI 助手 / MCP 智能体接入」** 页面，点击 **「一键绑定本机 AI 客户端」**，客户端会自动将本地 MCP 桥接配置写入 Claude Desktop / Cursor / Antigravity 等工具。
 3. 直接用自然语言对 AI 说：
    - *“把 1、2、3 号窗口打开并横向并排排好”*

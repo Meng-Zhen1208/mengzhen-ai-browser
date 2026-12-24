@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen Browser Logo" />
+  <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Dual-Engine Antidetect Browser Logo" />
 </p>
 
-<h1 align="center">MengZhen Browser — Official Local API & Automation SDK</h1>
+<h1 align="center">MengZhen AI Browser — Dual-Engine Antidetect Browser Local API & Automation SDK</h1>
 
 <p align="center">
-  <strong>C++ Dual-Engine Sandbox · Zero-Knowledge E2EE Cookie Sync · Blind-Fill 2FA Team Vault · Humanized Multi-Window Synchronizer · Dual-Stack Local API & MCP</strong>
+  <strong>C++ Dual-Engine Antidetect Browser · Zero-Knowledge E2EE Cookie Sync · Blind-Fill 2FA Team Vault · Humanized Multi-Window Synchronizer · Dual-Stack Local API & MCP</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.mengzhen.net/en/browser">Official Website</a> •
+  <a href="https://www.mengzhen.net/en/browser">Antidetect Browser Website</a> •
   <a href="https://www.mengzhen.net/en/downloads">Download Desktop Client</a> •
-  <a href="./docs/en-antidetect-security-architecture.md">Security & Architecture Comparison</a> •
+  <a href="./docs/en-antidetect-security-architecture.md">Antidetect Architecture & Comparison</a> •
   <a href="./docs/local-api-reference.md">Local API Reference</a> •
   <a href="./docs/dual-stack-api-migration.md">Dual-Stack API Guide</a> •
   <a href="./docs/mcp-ai-agent-guide.md">MCP Integration Guide</a> •
@@ -20,11 +20,11 @@
 
 ---
 
-## How MengZhen Solves the 6 Biggest Multi-Account Browser Pain Points
+## How MengZhen AI Browser Solves the 6 Biggest Antidetect Browser Pain Points
 
-Built for cross-border e-commerce teams, media buyers, affiliate studios, and automation engineers, **MengZhen Browser** focuses on operational reliability, zero-knowledge asset security, and transparent team pricing:
+Built for cross-border e-commerce teams, media buyers, affiliate studios, and automation engineers, **MengZhen AI Browser** is a C++ dual-engine **antidetect browser (anti-fingerprint browser)** engineered around operational reliability, zero-knowledge asset security, and transparent team pricing:
 
-| Common Legacy Antidetect Browser Pain Points | MengZhen Browser Engineering Solution |
+| Common Legacy Antidetect Browser Pain Points | MengZhen AI Browser (Antidetect Engineering Solution) |
 | :--- | :--- |
 | **1. Silent proxy drops ("naked launches"), CJK font leaks on US/EU profiles, WebGPU GPU leaks & local ISP DNS leaks** | **0.85s Pre-Launch Blocker & Deep C++ Isolation**: Hard-blocks profile startup if the proxy drops offline; isolates OS fonts, `WebGL / WebGPU` architecture, and `Sec-CH-UA` at the C++ compilation layer; built-in silent proxy gateway enforces `SOCKS5` remote DNS resolution (RFC 1928/1929). |
 | **2. Lost cookies across devices & fear of cloud DB breaches or insider cookie theft** | **Zero-Knowledge Master-Passphrase E2EE**: Optional client-side `PBKDF2 (100k iterations) + AES-256-GCM` encryption where keys never leave your machine—not even MengZhen servers can decrypt your cookies. Includes multi-device mutex locks and one-click snapshot rollback. |

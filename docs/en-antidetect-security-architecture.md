@@ -1,8 +1,8 @@
-# Modern Multi-Account Browser Architecture: Solving Zero-Knowledge Cookie Sync, WebGPU/Font Leaks, 2FA Team Vaults & Non-Robotic Synchronizers
+# Modern Antidetect Browser Architecture: Solving Zero-Knowledge Cookie Sync, WebGPU/Font Leaks, 2FA Team Vaults & Non-Robotic Synchronizers
 
 Operators managing tens or hundreds of e-commerce storefronts, ad accounts, and social profiles frequently run into severe operational failures even when using dedicated residential ISP proxies: **lost login cookies across machines, silent proxy drops, `C:\` drive exhaustion, robotic synchronizer bans, and cloud cookie security anxieties**.
 
-This guide outlines the six architectural failure modes in legacy antidetect browsers and how **MengZhen Browser** addresses them at the systems engineering level.
+This guide outlines the six architectural failure modes in legacy antidetect browsers and how **MengZhen AI Browser** (a C++ dual-engine antidetect & anti-fingerprint browser) addresses them at the systems engineering level.
 
 ---
 
@@ -59,4 +59,4 @@ Traditional window synchronizers broadcast mouse clicks to identical `(x, y)` pi
 - **Zero Auto-Renewal Traps & Zero Data Hostage Lockouts**: Manual transparent checkout (including PayPal USD & domestic channels) with no forced auto-billing; expired plans gracefully fall back without locking you out of your saved account notes.
 - **Dual-Stack Local API (`http://127.0.0.1:54388`)**: Natively supports both `GET /api/v1/browser/start` and `POST /api/v1/browser/open` conventions for zero-rewrite Playwright, Puppeteer, and Selenium integration.
 
-Get started at [https://www.mengzhen.net/en/browser](https://www.mengzhen.net/en/browser) or download directly from [https://www.mengzhen.net/en/downloads](https://www.mengzhen.net/en/downloads).
+Get started with [MengZhen AI Browser (Official Antidetect Browser Website)](https://www.mengzhen.net/en/browser) or download directly from [https://www.mengzhen.net/en/downloads](https://www.mengzhen.net/en/downloads).

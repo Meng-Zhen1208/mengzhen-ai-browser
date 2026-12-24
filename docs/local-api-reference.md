@@ -1,8 +1,8 @@
-# 梦真AI浏览器 Local API 接口参考文档 (Local API Reference)
+# 梦真AI浏览器（防关联指纹浏览器）Local API 接口参考文档 (Playwright / Puppeteer / Selenium)
 
-梦真AI浏览器桌面客户端启动后，本地守护服务默认监听 `http://127.0.0.1:54388`（可通过环境变量 `ZHIWEN_LOCAL_CORE_PORT` 自定义端口），无需经过云端中转即可在本地直接拉起、查询和关闭独立的 C++ 防关联指纹环境，并返回标准 CDP WebSocket 调试地址。
+**梦真AI浏览器**（C++ 双核防关联指纹浏览器）桌面客户端启动后，本地守护服务默认监听 `http://127.0.0.1:54388`（可通过环境变量 `ZHIWEN_LOCAL_CORE_PORT` 自定义端口），无需经过云端中转即可在本地直接拉起、查询和关闭独立的 C++ 防关联指纹环境，并返回标准 CDP WebSocket 调试地址。
 
-- 官方网站：[https://www.mengzhen.net/browser](https://www.mengzhen.net/browser)
+- 防关联指纹浏览器官网：[https://www.mengzhen.net/browser](https://www.mengzhen.net/browser)
 - 客户端下载：[https://www.mengzhen.net/downloads](https://www.mengzhen.net/downloads)
 
 ---

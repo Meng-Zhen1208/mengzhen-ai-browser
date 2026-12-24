@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen Browser Logo" />
+  <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Antidetect Fingerprint Browser Logo" />
 </p>
 
-<h1 align="center">梦真AI浏览器 (MengZhen Browser) — 官方 Local API & 自动化开发套件</h1>
+<h1 align="center">梦真AI浏览器 (MengZhen AI Browser) — 防关联指纹浏览器官方 Local API & 自动化套件</h1>
 
 <p align="center">
-  <strong>C++ 双物理引擎防关联沙盒 · 本机主密码零知识加密 · 2FA 保险箱盲填防飞单 · 拟人错峰同步器 · 双栈标准 Local API & MCP 接入</strong>
+  <strong>C++ 双物理引擎防关联指纹浏览器 · 本机主密码零知识加密 · 2FA 保险箱盲填防飞单 · 拟人错峰同步器 · 双栈标准 Local API & MCP 接入</strong>
 </p>
 
 <p align="center">
-  <a href="https://www.mengzhen.net/browser">官方网站</a> •
+  <a href="https://www.mengzhen.net/browser">防关联指纹浏览器官网</a> •
   <a href="https://www.mengzhen.net/downloads">免费下载客户端</a> •
-  <a href="./docs/multi-account-security-checklist.md">多账号防关联避坑与选型表</a> •
+  <a href="./docs/multi-account-security-checklist.md">指纹浏览器防关联避坑与选型表</a> •
   <a href="./docs/local-api-reference.md">Local API 接口文档</a> •
   <a href="./docs/dual-stack-api-migration.md">双栈接口平滑接入</a> •
   <a href="./docs/mcp-ai-agent-guide.md">MCP 智能体接入</a> •
@@ -20,11 +20,11 @@
 
 ---
 
-## 为什么老卖家与技术工作室转向梦真浏览器？（6 大反痛点工程设计）
+## 为什么老卖家与技术工作室转向梦真AI浏览器？（6 大指纹浏览器反痛点工程设计）
 
-**梦真AI浏览器** 面向跨境电商多店铺矩阵、海外社媒投放团队与自动化技术工作室打造。我们不堆砌营销弹窗，也不搞隐形收费套路，而是从底层逐一解决多账号从业者最头疼的 **6 大真实痛点**：
+**梦真AI浏览器（MengZhen AI Browser）** 是一款面向跨境电商多店铺矩阵、海外社媒投放团队与自动化技术工作室打造的 **C++ 双物理内核防关联指纹浏览器（Antidetect Browser）**。我们不堆砌营销弹窗，也不搞隐形收费套路，而是从底层逐一解决多账号指纹浏览器从业者最头疼的 **6 大真实痛点**：
 
-| 传统多账号工具常见痛点 | 梦真AI浏览器底层工程解法 |
+| 传统指纹浏览器常见痛点 | 梦真AI浏览器底层工程解法 |
 | :--- | :--- |
 | **1. 代理暗中掉线没拦住，开窗“裸奔”或漏中文字体 / WebGPU / 本地 DNS** | **【零裸奔】** 开窗前 **0.85 秒**本地硬核验代理连通性与时区一致性（断连立即阻断启动）；C++ 编译层阻断跨系统中文字体越界、对齐 `WebGL / WebGPU` 显卡架构；本地静默网关支持 `SOCKS5` 远程 DNS 解析（RFC 1928/1929），零本地运营商 DNS 泄露。 |
 | **2. 云同步莫名“丢 Cookie”，或担心云端数据库泄露/内部人员查看明文资产** | **【零泄密】** 支持开启 **本机主密码零知识端到端加密（`PBKDF2 10万次迭代 + AES-256-GCM`）**，派生密钥永不出本机，连官方服务器也无法解密任何一条 Cookie；运行中定时落盘会话，支持**多端并发互斥锁**与**历史快照一键回滚上一版**。 |
@@ -48,7 +48,7 @@
 ## 快速开始（3 分钟跑通 Playwright 自动化）
 
 ### 第一步：下载并登录客户端
-1. 前往 [梦真AI浏览器官方下载中心](https://www.mengzhen.net/downloads) 下载并安装 Windows 64 位桌面客户端（注册即享 10 个永久免费独立隔离环境）。
+1. 前往 [梦真AI浏览器（防关联指纹浏览器官方下载中心）](https://www.mengzhen.net/downloads) 下载并安装 Windows 64 位桌面客户端（注册即享 10 个永久免费独立指纹环境）。
 2. 创建至少 1 个浏览器环境，记录其 **窗口序号**（如 `1`）或 **环境 ID**。
 3. 在客户端 **「系统设置 → 本地 API 与安全」** 中查看本地端口（默认 `54388`）及 `LocalApiToken`（若启用了本地 API 安全鉴权锁）。
 
@@ -135,8 +135,8 @@ with sync_playwright() as p:
 
 ## 全球多语言官网入口 (Global Websites)
 
-- 简体中文官网：[https://www.mengzhen.net/browser](https://www.mengzhen.net/browser)
-- English Official Site：[https://www.mengzhen.net/en/browser](https://www.mengzhen.net/en/browser)
+- 简体中文官网（梦真AI防关联指纹浏览器）：[https://www.mengzhen.net/browser](https://www.mengzhen.net/browser)
+- English Official Site (MengZhen AI Antidetect Browser)：[https://www.mengzhen.net/en/browser](https://www.mengzhen.net/en/browser)
 - Tiếng Việt：[https://www.mengzhen.net/vi/browser](https://www.mengzhen.net/vi/browser)
 - Português (Brasil)：[https://www.mengzhen.net/pt/browser](https://www.mengzhen.net/pt/browser)
 - Español：[https://www.mengzhen.net/es/browser](https://www.mengzhen.net/es/browser)
