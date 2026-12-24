@@ -1,8 +1,18 @@
 <p align="center">
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Language-English%20Documentation%20%E2%86%92-2563eb?style=for-the-badge" alt="Switch to English Documentation" /></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20(%E5%BD%93%E5%89%8D)-0f172a?style=for-the-badge" alt="当前：简体中文" /></a>
+  <a href="https://www.mengzhen.net/en/downloads"><img src="https://img.shields.io/badge/Windows%20x64-10%20Free%20Profiles-16a34a?style=for-the-badge" alt="Download Windows x64" /></a>
+</p>
+
+<p align="center">
   <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Antidetect Fingerprint Browser Logo" />
 </p>
 
 <h1 align="center">梦真AI浏览器 (MengZhen AI Browser) — 防关联指纹浏览器官方 Local API & 自动化套件</h1>
+
+<p align="center">
+  <b>🌐 Looking for English? 👉 <a href="./README_EN.md">Read the Full English Documentation (README_EN.md)</a></b>
+</p>
 
 <p align="center">
   <strong>C++ 双物理引擎防关联指纹浏览器 · 本机主密码零知识加密 · 2FA 保险箱盲填防飞单 · 拟人错峰同步器 · 双栈标准 Local API & MCP 接入</strong>

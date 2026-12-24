@@ -1,8 +1,18 @@
 <p align="center">
+  <a href="./README_EN.md"><img src="https://img.shields.io/badge/Language-English%20(Current)-0f172a?style=for-the-badge" alt="Current: English" /></a>
+  <a href="./README.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E5%88%87%E6%8D%A2%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20%E2%86%92-2563eb?style=for-the-badge" alt="切换至简体中文" /></a>
+  <a href="https://www.mengzhen.net/en/downloads"><img src="https://img.shields.io/badge/Windows%20x64-10%20Free%20Profiles-16a34a?style=for-the-badge" alt="Download Windows x64" /></a>
+</p>
+
+<p align="center">
   <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Dual-Engine Antidetect Browser Logo" />
 </p>
 
 <h1 align="center">MengZhen AI Browser — Dual-Engine Antidetect Browser Local API & Automation SDK</h1>
+
+<p align="center">
+  <b>🌐 需要中文版？ 👉 <a href="./README.md">点击查看完整简体中文文档 (README.md)</a></b>
+</p>
 
 <p align="center">
   <strong>C++ Dual-Engine Antidetect Browser · Zero-Knowledge E2EE Cookie Sync · Blind-Fill 2FA Team Vault · Humanized Multi-Window Synchronizer · Dual-Stack Local API & MCP</strong>
