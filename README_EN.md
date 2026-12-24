@@ -65,6 +65,19 @@ See [`docs/en-antidetect-security-architecture.md`](./docs/en-antidetect-securit
 
 ---
 
+## Official Verified Proxy Partners & Dual-Side Setup Guides
+
+MengZhen AI Browser features **1-line smart proxy credential parsing (`HTTP / HTTPS / SOCKS5 / IPv4 / IPv6`)**, **0.85s pre-launch exit-IP geolocation checks**, and direct integrations with leading global proxy networks. Explore all partners at [https://www.mengzhen.net/en/partners](https://www.mengzhen.net/en/partners):
+
+| Official Partner | Proxy Network Highlights | MengZhen Exclusive Perks | Official Link & Setup Tutorial |
+| :--- | :--- | :--- | :--- |
+| **IPFoxy** | Dedicated Static Residential ISP, Datacenter & Rotating Residential proxies across 220+ regions (built-in 1-click Open API sync) | Promo code `mengzhen` + free trial perks | [Partner Link](https://www.ipfoxy.com/invite/mengzhen) · [Illustrated Guide](https://www.mengzhen.net/en/guides/ipfoxy-static-residential-proxy-setup) |
+| **NovProxy** | 100M+ ethical residential IPs (**non-expiring GB** from $0.50/GB) & dedicated Static Residential ISP | 10% OFF code `vip999` + 500 MB trial | [Partner Link](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [Illustrated Guide](https://www.mengzhen.net/en/guides/novproxy-residential-static-isp-proxy-setup) |
+| **IPRoyal** | 195-country Residential proxies (**non-expiring traffic** from $1.75/GB, city targeting & 7-day sticky sessions) & dedicated Static ISP (from $2.04/IP) | Flexible entry from 1 GB or 1 Static ISP IP | [Partner Link](https://iproyal.com/?r=mengzhen) · [Illustrated Guide](https://www.mengzhen.net/en/guides/iproyal-residential-static-isp-proxy-setup) |
+| **Proxy-Seller** | 220+ countries Static Residential ISP (**1-IP / 1-week short-term rentals**, bulk from $0.98/IP), Dedicated IPv4 ($0.49+), IPv6 & Residential with **concurrent HTTP(S) + SOCKS5 dual ports** | 10% OFF promo code `AFYWTV_165781` | [Partner Link](https://proxy-seller.com/?partner=6EFD452B20494B57) · [Illustrated Guide](https://www.mengzhen.net/en/guides/proxy-seller-static-isp-residential-proxy-setup) |
+
+---
+
 ## Global Editions
 
 - English: [https://www.mengzhen.net/en/browser](https://www.mengzhen.net/en/browser)
