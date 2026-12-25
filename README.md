@@ -150,7 +150,7 @@ with sync_playwright() as p:
 | 官方合作伙伴 | 核心线路优势 | 梦真专属权益 / 优惠码 | 官方通道与双端图文教程 |
 | :--- | :--- | :--- | :--- |
 | **IPFoxy** | 全球 220+ 地区高纯净独享静态住宅 ISP、独享数据中心与动态住宅（客户端支持 Open API 一键同步） | 专属码 `mengzhen` + 免费试用流量 | [官方合作入口](https://www.ipfoxy.com/invite/mengzhen) · [双端图文教程](https://www.mengzhen.net/guides/ipfoxy-static-residential-proxy-setup) |
-| **NovProxy** | 1 亿+ 海外真实住宅 IP（**动态流量永不过期**，$0.5/GB 起）与高纯净静态住宅 ISP | 9 折码 `vip999` + 500M 测试流量 | [官方合作入口](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [双端图文教程](https://www.mengzhen.net/guides/novproxy-residential-static-isp-proxy-setup) |
+| **Novproxy** | 1 亿+ 海外真实住宅 IP（**动态流量永不过期**，$0.5/GB 起）与高纯净静态住宅 ISP | 9 折码 `vip999` + 500M 测试流量 | [官方合作入口](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [双端图文教程](https://www.mengzhen.net/guides/novproxy-residential-static-isp-proxy-setup) |
 | **IPRoyal** | 覆盖 195 国动态住宅代理（**流量永不清零**，$1.75/GB 起，支持城市级粘性会话）与独享静态 ISP（$2.04/条起） | 1GB / 单条静态 ISP 低门槛灵活起购 | [官方合作入口](https://iproyal.com/?r=mengzhen) · [双端图文教程](https://www.mengzhen.net/guides/iproyal-residential-static-isp-proxy-setup) |
 | **Proxy-Seller** | 覆盖 220+ 国静态住宅 ISP（**支持 1 条 IP / 1 周灵活短租**，批量 $0.98/IP 起）、独享 IPv4/IPv6 与动态住宅，**单 IP 并发 HTTP(S)+SOCKS5 双端口** | 9 折码 `AFYWTV_165781`（全品类立减 10%） | [官方合作入口](https://proxy-seller.com/?partner=6EFD452B20494B57) · [双端图文教程](https://www.mengzhen.net/guides/proxy-seller-static-isp-residential-proxy-setup) |
 
