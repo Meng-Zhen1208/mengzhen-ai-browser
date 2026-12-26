@@ -5,6 +5,11 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser"><img src="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser/badges/score.svg" alt="MengZhen AI Browser MCP server" /></a>
+  <a href="https://www.npmjs.com/package/mengzhen-ai-browser-mcp"><img src="https://img.shields.io/npm/v/mengzhen-ai-browser-mcp?label=npm%20%7C%20mengzhen-ai-browser-mcp&color=cb3837" alt="npm package" /></a>
+</p>
+
+<p align="center">
   <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Antidetect Fingerprint Browser Logo" />
 </p>
 
@@ -34,7 +39,26 @@
 
 本仓库内置基于官方 `@modelcontextprotocol/sdk` 实现的开源 **Model Context Protocol (MCP) 服务端**（源码位于 [`src/index.ts`](./src/index.ts)，配套容器镜像构建文件 [`Dockerfile`](./Dockerfile)），支持 **Claude Desktop、Claude Code、Cursor、Windsurf、Cline、OpenAI Codex** 等所有标准 `stdio` 与容器化 MCP 客户端一键接入操控本机隔离指纹窗口：
 
-### 1. 本地源码构建与启动 (`Node.js >= 18`)
+### 1. 一键 `npx` 免编译启动或本地源码构建 (`Node.js >= 18`)
+
+推荐直接在 `claude_desktop_config.json`、Cursor 或 Windsurf 中使用 `npx` 免克隆一键接入：
+
+```json
+{
+  "mcpServers": {
+    "mengzhen-ai-browser": {
+      "command": "npx",
+      "args": ["-y", "mengzhen-ai-browser-mcp"],
+      "env": {
+        "MENGZHEN_LOCAL_API_URL": "http://127.0.0.1:54388",
+        "MENGZHEN_API_TOKEN": ""
+      }
+    }
+  }
+}
+```
+
+也可克隆本仓库从源码构建运行：
 
 ```bash
 git clone https://github.com/Meng-Zhen1208/mengzhen-ai-browser.git
@@ -62,6 +86,16 @@ npm run build
 
 > 若通过 Docker 容器运行（默认自动连接宿主机 `http://host.docker.internal:54388`）：
 > `docker build -t mengzhen-ai-browser-mcp . && docker run -i --rm mengzhen-ai-browser-mcp`
+
+### Glama MCP 官方目录与在线调试 (Glama MCP Directory & Inspector)
+
+<a href="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser/badges/card.svg" alt="MengZhen AI Browser MCP server on Glama" />
+</a>
+
+您可以在 [Glama MCP Server 官方收录主页](https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser) 在线体验本服务：
+- 浏览全部 15 个防关联浏览器工具的完整 JSON Schema 定义与质量评分（Quality Score）；
+- 使用 [Glama MCP Inspector](https://glama.ai/mcp/inspector) 在安装前在线预览与调试 MCP 工具协议。
 
 ### 2. 内置 15 项并发防关联控窗工具 (MCP Tools)
 
@@ -200,7 +234,8 @@ with sync_playwright() as p:
 | **IPFoxy** | 全球 220+ 地区高纯净独享静态住宅 ISP、独享数据中心与动态住宅（客户端支持 Open API 一键同步） | 专属码 `mengzhen` + 免费试用流量 | [官方合作入口](https://www.ipfoxy.com/invite/mengzhen) · [双端图文教程](https://www.mengzhen.net/guides/ipfoxy-static-residential-proxy-setup) |
 | **Novproxy** | 1 亿+ 海外真实住宅 IP（**动态流量永不过期**，$0.5/GB 起）与高纯净静态住宅 ISP | 9 折码 `vip999` + 500M 测试流量 | [官方合作入口](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [双端图文教程](https://www.mengzhen.net/guides/novproxy-residential-static-isp-proxy-setup) |
 | **IPRoyal** | 覆盖 195 国动态住宅代理（**流量永不清零**，$1.75/GB 起，支持城市级粘性会话）与独享静态 ISP（$2.04/条起） | 1GB / 单条静态 ISP 低门槛灵活起购 | [官方合作入口](https://iproyal.com/?r=mengzhen) · [双端图文教程](https://www.mengzhen.net/guides/iproyal-residential-static-isp-proxy-setup) |
-| **Proxy-Seller** | 覆盖 220+ 国静态住宅 ISP（**支持 1 条 IP / 1 周灵活短租**，批量 $0.98/IP 起）、独享 IPv4/IPv6 与动态住宅，**单 IP 并发 HTTP(S)+SOCKS5 双端口** | 9 折码 `AFYWTV_165781`（全品类立减 10%） | [官方合作入口](https://proxy-seller.com/?partner=6EFD452B20494B57) · [双端图文教程](https://www.mengzhen.net/guides/proxy-seller-static-isp-residential-proxy-setup) |
+| **Proxy-Seller** | 覆盖 220+ 国静态住宅 ISP（**支持 1 条 IP / 1 周灵活短租**，批量 $0.98/IP 起）、独享 IPv4/IPv6 与动态住宅，**单 IP 并发 HTTP(S)+SOCKS5 双端口**（客户端支持 API v2 一键同步） | 9 折码 `AFYWTV_165781`（全品类立减 10%） | [官方合作入口](https://proxy-seller.com/?partner=6EFD452B20494B57) · [双端图文教程](https://www.mengzhen.net/guides/proxy-seller-static-isp-residential-proxy-setup) |
+| **Webshare** | 全球 400 万+ 开发者使用的自助代理平台，**注册免绑卡送 10 条永久免费静态 IP（1GB/月）**，同时提供 Comcast/AT&T 静态住宅 ISP（$6/月起）与 195 国动态住宅（客户端支持 API v2 一键同步） | 免绑卡永久免费 10 条静态 IP + 100 条包 $2.99/月起 | [官方合作入口](https://www.webshare.io/?referral_code=k5kd5g8nblfe) · [双端图文教程](https://www.mengzhen.net/guides/webshare-free-static-residential-proxy-setup) |
 
 ---
 
