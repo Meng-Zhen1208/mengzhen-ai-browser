@@ -1,0 +1,25 @@
+# Smithery.ai configuration for MengZhen AI Antidetect Browser MCP Server
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required: []
+    properties:
+      localApiUrl:
+        type: string
+        default: "http://127.0.0.1:54388"
+        description: "Local MengZhen AI Browser daemon URL (default: http://127.0.0.1:54388)"
+      apiToken:
+        type: string
+        description: "Optional local API bearer token if authentication is enabled in MengZhen AI Browser"
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['dist/index.js'],
+      env: {
+        MENGZHEN_LOCAL_API_URL: (config && config.localApiUrl) ? config.localApiUrl : 'http://127.0.0.1:54388',
+        ...(config && config.apiToken ? { MENGZHEN_API_TOKEN: config.apiToken } : {})
+      }
+    })
+  exampleConfig:
+    localApiUrl: "http://127.0.0.1:54388"

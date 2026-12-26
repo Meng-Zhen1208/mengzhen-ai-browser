@@ -1,0 +1,37 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "net.mengzhen.www/mengzhen-ai-browser",
+  "title": "MengZhen AI Antidetect Browser",
+  "description": "Control Chromium 146 & Firefox 148 antidetect browser profiles, proxies, 2FA TOTP & batch RPA.",
+  "websiteUrl": "https://www.mengzhen.net/en/browser",
+  "repository": {
+    "url": "https://github.com/Meng-Zhen1208/mengzhen-ai-browser",
+    "source": "github"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mengzhen-ai-browser-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "MENGZHEN_LOCAL_API_URL",
+          "description": "Local MengZhen AI Browser daemon URL (default http://127.0.0.1:54388)",
+          "format": "string",
+          "isRequired": false
+        },
+        {
+          "name": "MENGZHEN_API_TOKEN",
+          "description": "Optional local API bearer token when local API auth is enabled",
+          "format": "string",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
