@@ -5,6 +5,11 @@
 </p>
 
 <p align="center">
+  <a href="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser"><img src="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser/badges/score.svg" alt="MengZhen AI Browser MCP server" /></a>
+  <a href="https://www.npmjs.com/package/mengzhen-ai-browser-mcp"><img src="https://img.shields.io/npm/v/mengzhen-ai-browser-mcp?label=npm%20%7C%20mengzhen-ai-browser-mcp&color=cb3837" alt="npm package" /></a>
+</p>
+
+<p align="center">
   <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Dual-Engine Antidetect Browser Logo" />
 </p>
 
@@ -34,7 +39,26 @@
 
 This repository implements the official open-source **Model Context Protocol (MCP) Server** for MengZhen AI Browser in TypeScript using `@modelcontextprotocol/sdk` (see [`src/index.ts`](./src/index.ts) and [`Dockerfile`](./Dockerfile)). It connects **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Codex**, and Dockerized MCP hosts to isolated Chromium 146 & Firefox 148 antidetect profiles running on your workstation (`http://127.0.0.1:54388` or `http://host.docker.internal:54388`).
 
-### 1. Build & Configure (`Stdio` / `Docker`)
+### 1. Zero-Clone `npx` Quickstart or Source Build (`Stdio` / `Docker`)
+
+Run directly via `npx` inside `claude_desktop_config.json`, Cursor, or Windsurf:
+
+```json
+{
+  "mcpServers": {
+    "mengzhen-ai-browser": {
+      "command": "npx",
+      "args": ["-y", "mengzhen-ai-browser-mcp"],
+      "env": {
+        "MENGZHEN_LOCAL_API_URL": "http://127.0.0.1:54388",
+        "MENGZHEN_API_TOKEN": ""
+      }
+    }
+  }
+}
+```
+
+Or build from source:
 
 ```bash
 git clone https://github.com/Meng-Zhen1208/mengzhen-ai-browser.git
@@ -66,6 +90,16 @@ Or build and run via Docker:
 docker build -t mengzhen-ai-browser-mcp .
 docker run -i --rm mengzhen-ai-browser-mcp
 ```
+
+### Glama MCP Server Listing & Online Inspector
+
+<a href="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser/badges/card.svg" alt="MengZhen AI Browser MCP server on Glama" />
+</a>
+
+Explore our official listing on [Glama MCP Servers](https://glama.ai/mcp/servers/Meng-Zhen1208/mengzhen-ai-browser) before installing:
+- Browse all 15 antidetect browser automation tools and inspect the server's quality score;
+- Test the server online using [MCP Inspector](https://glama.ai/mcp/inspector).
 
 ### 2. Included MCP Tools (15 Parallel Multi-Profile Tools)
 
@@ -130,7 +164,8 @@ MengZhen AI Browser features **1-line smart proxy credential parsing (`HTTP / HT
 | **IPFoxy** | Dedicated Static Residential ISP, Datacenter & Rotating Residential proxies across 220+ regions (built-in 1-click Open API sync) | Promo code `mengzhen` + free trial perks | [Partner Link](https://www.ipfoxy.com/invite/mengzhen) · [Illustrated Guide](https://www.mengzhen.net/en/guides/ipfoxy-static-residential-proxy-setup) |
 | **Novproxy** | 100M+ ethical residential IPs (**non-expiring GB** from $0.50/GB) & dedicated Static Residential ISP | 10% OFF code `vip999` + 500 MB trial | [Partner Link](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [Illustrated Guide](https://www.mengzhen.net/en/guides/novproxy-residential-static-isp-proxy-setup) |
 | **IPRoyal** | 195-country Residential proxies (**non-expiring traffic** from $1.75/GB, city targeting & 7-day sticky sessions) & dedicated Static ISP (from $2.04/IP) | Flexible entry from 1 GB or 1 Static ISP IP | [Partner Link](https://iproyal.com/?r=mengzhen) · [Illustrated Guide](https://www.mengzhen.net/en/guides/iproyal-residential-static-isp-proxy-setup) |
-| **Proxy-Seller** | 220+ countries Static Residential ISP (**1-IP / 1-week short-term rentals**, bulk from $0.98/IP), Dedicated IPv4 ($0.49+), IPv6 & Residential with **concurrent HTTP(S) + SOCKS5 dual ports** | 10% OFF promo code `AFYWTV_165781` | [Partner Link](https://proxy-seller.com/?partner=6EFD452B20494B57) · [Illustrated Guide](https://www.mengzhen.net/en/guides/proxy-seller-static-isp-residential-proxy-setup) |
+| **Proxy-Seller** | 220+ countries Static Residential ISP (**1-IP / 1-week short-term rentals**, bulk from $0.98/IP), Dedicated IPv4 ($0.49+), IPv6 & Residential with **concurrent HTTP(S) + SOCKS5 dual ports** (1-click API v2 sync) | 10% OFF promo code `AFYWTV_165781` | [Partner Link](https://proxy-seller.com/?partner=6EFD452B20494B57) · [Illustrated Guide](https://www.mengzhen.net/en/guides/proxy-seller-static-isp-residential-proxy-setup) |
+| **Webshare** | Self-serve proxy platform trusted by 4M+ developers offering **10 forever-free static IPs (1 GB/mo, no credit card)**, Comcast/AT&T Static Residential ISP ($6/mo+), and 195-country Residential (1-click API v2 sync) | 10 Forever-Free Static IPs + 100-IP packs from $2.99/mo | [Partner Link](https://www.webshare.io/?referral_code=k5kd5g8nblfe) · [Illustrated Guide](https://www.mengzhen.net/en/guides/webshare-free-static-residential-proxy-setup) |
 
 ---
 
