@@ -8,7 +8,7 @@
   <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Antidetect Fingerprint Browser Logo" />
 </p>
 
-<h1 align="center">梦真AI浏览器 (MengZhen AI Browser) — 防关联指纹浏览器官方 Local API & 自动化套件</h1>
+<h1 align="center">梦真AI浏览器 (MengZhen AI Browser) — 官方 MCP Server & Local API 自动化套件</h1>
 
 <p align="center">
   <b>🌐 Looking for English? 👉 <a href="./README_EN.md">Read the Full English Documentation (README_EN.md)</a></b>
@@ -27,6 +27,54 @@
   <a href="./docs/mcp-ai-agent-guide.md">MCP 智能体接入</a> •
   <a href="./README_EN.md">English</a>
 </p>
+
+---
+
+## 官方开源 MCP Server 实现 (`@modelcontextprotocol/sdk` · Stdio & Docker)
+
+本仓库内置基于官方 `@modelcontextprotocol/sdk` 实现的开源 **Model Context Protocol (MCP) 服务端**（源码位于 [`src/index.ts`](./src/index.ts)，配套容器镜像构建文件 [`Dockerfile`](./Dockerfile)），支持 **Claude Desktop、Claude Code、Cursor、Windsurf、Cline、OpenAI Codex** 等所有标准 `stdio` 与容器化 MCP 客户端一键接入操控本机隔离指纹窗口：
+
+### 1. 本地源码构建与启动 (`Node.js >= 18`)
+
+```bash
+git clone https://github.com/Meng-Zhen1208/mengzhen-ai-browser.git
+cd mengzhen-ai-browser
+npm install
+npm run build
+```
+
+在 `claude_desktop_config.json` 或 Cursor MCP 配置中添加：
+
+```json
+{
+  "mcpServers": {
+    "mengzhen-ai-browser": {
+      "command": "node",
+      "args": ["/path/to/mengzhen-ai-browser/dist/index.js"],
+      "env": {
+        "MENGZHEN_LOCAL_API_URL": "http://127.0.0.1:54388",
+        "MENGZHEN_API_TOKEN": ""
+      }
+    }
+  }
+}
+```
+
+> 若通过 Docker 容器运行（默认自动连接宿主机 `http://host.docker.internal:54388`）：
+> `docker build -t mengzhen-ai-browser-mcp . && docker run -i --rm mengzhen-ai-browser-mcp`
+
+### 2. 内置 15 项并发防关联控窗工具 (MCP Tools)
+
+| 工具名 | 功能说明 |
+| :--- | :--- |
+| `list_profiles` | 列出所有隔离指纹浏览器环境（序号 `#001`、平台、代理地区、2FA 状态与运行状态） |
+| `open_browser` / `close_browser` | 毫秒级并发启动或关闭 1~N 个隔离窗口，自动对齐出口时区/WebRTC 并加密持久化 Cookie |
+| `navigate_page` / `batch_parallel` | 多窗口后台同时跳转相同或不同网址、异构任务并行执行（走底层 CDP 通道，不抢占物理鼠标） |
+| `inspect_page_elements` | 并发提取网页表单、按钮、下拉框与上传框结构，自动生成 `e1`/`e2` 快捷引用编号 |
+| `fill_input` / `select_option` / `click_element` | 拟人节奏并发输入、下拉选择与贝塞尔轨迹点击（内置支付/删店高危按钮防误触保护） |
+| `fill_2fa_code` / `get_totp_code` | 从环境加密保险箱动态计算 6 位 TOTP 2FA 验证码并盲填，全程不暴露原始秘钥 |
+| `upload_local_file` / `capture_page_screenshot` | 免系统弹窗注入本地商品图片/视频/表格，后台静默并发截取多窗口画面 |
+| `arrange_windows` / `start_cookie_warmer` | 多窗口网格自动并排平铺；新号首方 Cookie 预热与老号零点击保活 |
 
 ---
 
@@ -172,4 +220,4 @@ with sync_playwright() as p:
 
 ## 许可证 (License)
 
-本仓库中的 SDK 示例脚本与接口文档采用 [MIT License](./LICENSE) 开源授权。
+本仓库中的官方 MCP Server 服务端源码（[`src/`](./src/)）、[`Dockerfile`](./Dockerfile)、自动化 SDK 示例脚本与接口文档均采用 [MIT License](./LICENSE) 开源授权。

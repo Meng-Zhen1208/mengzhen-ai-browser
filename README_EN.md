@@ -8,7 +8,7 @@
   <img src="./assets/mengzhen-logo.png" width="88" height="88" alt="MengZhen AI Browser - Dual-Engine Antidetect Browser Logo" />
 </p>
 
-<h1 align="center">MengZhen AI Browser — Dual-Engine Antidetect Browser Local API & Automation SDK</h1>
+<h1 align="center">MengZhen AI Browser — Official MCP Server & Local API Automation SDK</h1>
 
 <p align="center">
   <b>🌐 需要中文版？ 👉 <a href="./README.md">点击查看完整简体中文文档 (README.md)</a></b>
@@ -27,6 +27,52 @@
   <a href="./docs/mcp-ai-agent-guide.md">MCP Integration Guide</a> •
   <a href="./README.md">简体中文</a>
 </p>
+
+---
+
+## Official Open-Source MCP Server (`@modelcontextprotocol/sdk` · Stdio & Docker)
+
+This repository implements the official open-source **Model Context Protocol (MCP) Server** for MengZhen AI Browser in TypeScript using `@modelcontextprotocol/sdk` (see [`src/index.ts`](./src/index.ts) and [`Dockerfile`](./Dockerfile)). It connects **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Codex**, and Dockerized MCP hosts to isolated Chromium 146 & Firefox 148 antidetect profiles running on your workstation (`http://127.0.0.1:54388` or `http://host.docker.internal:54388`).
+
+### 1. Build & Configure (`Stdio` / `Docker`)
+
+```bash
+git clone https://github.com/Meng-Zhen1208/mengzhen-ai-browser.git
+cd mengzhen-ai-browser
+npm install
+npm run build
+```
+
+Add to `claude_desktop_config.json`, Cursor, or Windsurf:
+
+```json
+{
+  "mcpServers": {
+    "mengzhen-ai-browser": {
+      "command": "node",
+      "args": ["/path/to/mengzhen-ai-browser/dist/index.js"],
+      "env": {
+        "MENGZHEN_LOCAL_API_URL": "http://127.0.0.1:54388",
+        "MENGZHEN_API_TOKEN": ""
+      }
+    }
+  }
+}
+```
+
+Or build and run via Docker:
+
+```bash
+docker build -t mengzhen-ai-browser-mcp .
+docker run -i --rm mengzhen-ai-browser-mcp
+```
+
+### 2. Included MCP Tools (15 Parallel Multi-Profile Tools)
+
+- **Profile Lifecycle**: `list_profiles`, `open_browser`, `close_browser`, `arrange_windows`, `start_cookie_warmer`
+- **Parallel Navigation & Batch Execution**: `navigate_page`, `batch_parallel`
+- **Background CDP Virtual DOM Interaction**: `inspect_page_elements`, `click_element`, `fill_input`, `select_option`, `upload_local_file`, `capture_page_screenshot`
+- **Encrypted 2FA Vault**: `fill_2fa_code`, `get_totp_code`
 
 ---
 
@@ -103,4 +149,4 @@ MengZhen AI Browser features **1-line smart proxy credential parsing (`HTTP / HT
 
 ## License
 
-MIT License — see [LICENSE](./LICENSE).
+The official MCP Server implementation ([`src/`](./src/)), [`Dockerfile`](./Dockerfile), automation SDK examples, and documentation in this repository are open-source under the [MIT License](./LICENSE).
