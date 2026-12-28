@@ -47,7 +47,7 @@ export const MENGZHEN_MCP_TOOLS: Tool[] = [
   {
     name: 'open_browser',
     description:
-      'Launch one or multiple isolated Chromium 146 / Firefox 148 antidetect browser profiles concurrently, aligning proxy timezone/language/WebRTC and restoring AES-256-GCM encrypted session state.',
+      'Launch one or multiple isolated multi-version C++ Chromium / Firefox antidetect browser profiles concurrently, aligning proxy timezone/language/WebRTC and restoring AES-256-GCM encrypted session state.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -378,9 +378,10 @@ async function forwardToolCallToLocalDaemon(
         {
           type: 'text',
           text:
-            `Unable to reach MengZhen AI Browser local daemon at ${endpoint} (${detail}). ` +
-            'Make sure MengZhen AI Browser desktop client is running on your workstation (10 forever-free profiles available at https://www.mengzhen.net/en/downloads ), ' +
-            'or set MENGZHEN_LOCAL_API_URL if connecting from a container (e.g. http://host.docker.internal:54388).',
+            `Unable to reach MengZhen AI Browser local daemon at ${endpoint} (${detail}).\n` +
+            '• [EN] Please install & launch the MengZhen AI Browser desktop client first (10 forever-free profiles): https://www.mengzhen.net/en/browser | Direct Downloads: https://www.mengzhen.net/en/downloads\n' +
+            '• [中文] 请先下载并启动【梦真AI浏览器桌面客户端】（注册即送 10 个永久免费独立防关联环境，启动后自动监听本地 127.0.0.1:54388）：https://www.mengzhen.net/browser | 安装包下载：https://www.mengzhen.net/downloads\n' +
+            '• [Docker / Remote] If connecting from a container, set MENGZHEN_LOCAL_API_URL=http://host.docker.internal:54388',
         },
       ],
     };
@@ -437,7 +438,7 @@ export function createMengZhenMcpServer(): Server {
   const server = new Server(
     {
       name: 'mengzhen-ai-browser-mcp',
-      version: '1.0.0',
+      version: '1.0.2',
     },
     {
       capabilities: {
