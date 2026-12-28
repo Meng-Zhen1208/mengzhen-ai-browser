@@ -37,7 +37,7 @@
 
 ## Official Open-Source MCP Server (`@modelcontextprotocol/sdk` · Stdio & Docker)
 
-This repository implements the official open-source **Model Context Protocol (MCP) Server** for MengZhen AI Browser in TypeScript using `@modelcontextprotocol/sdk` (see [`src/index.ts`](./src/index.ts) and [`Dockerfile`](./Dockerfile)). It connects **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Codex**, and Dockerized MCP hosts to isolated Chromium 146 & Firefox 148 antidetect profiles running on your workstation (`http://127.0.0.1:54388` or `http://host.docker.internal:54388`).
+This repository implements the official open-source **Model Context Protocol (MCP) Server** for MengZhen AI Browser in TypeScript using `@modelcontextprotocol/sdk` (see [`src/index.ts`](./src/index.ts) and [`Dockerfile`](./Dockerfile)). It connects **Claude Desktop, Claude Code, Cursor, Windsurf, Cline, OpenAI Codex**, and Dockerized MCP hosts to isolated multi-version C++ Chromium & Firefox dual-engine antidetect profiles running on your workstation (`http://127.0.0.1:54388` or `http://host.docker.internal:54388`).
 
 ### 1. Zero-Clone `npx` Quickstart or Source Build (`Stdio` / `Docker`)
 
