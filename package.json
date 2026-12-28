@@ -1,8 +1,8 @@
 {
   "name": "mengzhen-ai-browser-mcp",
   "mcpName": "net.mengzhen.www/mengzhen-ai-browser",
-  "version": "1.0.1",
-  "description": "Official Model Context Protocol (MCP) server for MengZhen AI Antidetect Browser (C++ Chromium 146 & Firefox 148 dual-kernel multi-account browser)",
+  "version": "1.0.2",
+  "description": "Official Model Context Protocol (MCP) server for MengZhen AI Antidetect Browser (Multi-version C++ Chromium & Firefox dual-engine multi-account browser)",
   "license": "MIT",
   "author": "Shandong MengZhen Network Co., Ltd. <wxw@imengzhen.com>",
   "homepage": "https://www.mengzhen.net/en/browser",
