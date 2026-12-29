@@ -2,6 +2,7 @@
   <a href="./README_EN.md"><img src="https://img.shields.io/badge/Language-English%20Documentation%20%E2%86%92-2563eb?style=for-the-badge" alt="Switch to English Documentation" /></a>
   <a href="./README.md"><img src="https://img.shields.io/badge/%E8%AF%AD%E8%A8%80-%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%20(%E5%BD%93%E5%89%8D)-0f172a?style=for-the-badge" alt="当前：简体中文" /></a>
   <a href="https://www.mengzhen.net/en/downloads"><img src="https://img.shields.io/badge/Windows%20x64-10%20Free%20Profiles-16a34a?style=for-the-badge" alt="Download Windows x64" /></a>
+  <a href="https://www.tensorblock.co/mcp/servers/github-meng-zhen1208-mengzhen-ai-browser-0a1e0667"><img src="https://mcp-index.tensorblock.co/v1/servers/github-meng-zhen1208-mengzhen-ai-browser-0a1e0667/badge.svg" alt="Indexed on TensorBlock MCP Index" /></a>
 </p>
 
 <p align="center">
