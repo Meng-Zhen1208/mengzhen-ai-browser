@@ -31,7 +31,8 @@
 | `inspect_page_elements` | 提取当前页面可交互元素语义编号（`e1`, `e2`...），省去高昂全图 Token 消耗 | 支持并发读取 |
 | `fill_input` / `select_option` | 拟人轨迹自动填写商品标题、价格、表单与下拉框 | 支持并发填写 |
 | `upload_local_file` | 免系统文件选择弹窗，直接向页面注入本地商品主图、视频或表格 | 支持多文件注入 |
-| `fill_2fa_code` | 从本地加密保险箱自动填入当前窗口的 6 位 2FA 动态验证码 | 支持 |
+| `fill_2fa_code` | **盲填模式（AI 不可读验证码）**：在本地守护进程计算并经 CDP 直接填入当前窗口 6 位 2FA 动态码，不向 AI 返回验证码数字或原始秘钥 | 支持 |
+| `get_totp_code` | **显式读码模式（需本机 `X-Api-Key` 授权）**：向已授权本机 AI 返回当前 30 秒有效的 6 位临时 OTP（`code` + `remainingSeconds`），绝不暴露底层 Base32 TOTP 秘钥 | 支持 |
 | `capture_page_screenshot` | 后台静默截取单窗或全部运行窗口画面供多模态大模型视觉识图 | 支持批量并发截图 |
 | `start_cookie_warmer` | 新环境按代理国家本土站点自动预热（`pre_warm`）与已登录老号零点击保活（`keep_alive`） | 支持批量并发 |
 
@@ -45,3 +46,15 @@
    - *“把 1、2、3 号窗口打开并横向并排排好”*
    - *“帮我后台截图看看 5 号窗口的 WhatsApp 有没有新客户询盘”*
    - *“对 1 号和 2 号新配好美国代理的窗口执行登号前本土 Cookie 预热”*
+
+---
+
+## 四、 用户授权与 2FA / TOTP 安全边界 (Security & User Approval Model)
+
+1. **`fill_2fa_code` 与 `get_totp_code` 的读码权限边界**：
+   - **`fill_2fa_code`（盲填，AI 读不到验证码）**：由本机守护进程直接经 CDP 注入网页输入框，仅向 AI 返回 `{ ok: true, filled2FA: true, validSecondsLeft, target }`，AI 全程看不到 6 位验证码与底层 TOTP 秘钥。
+   - **`get_totp_code`（显式读取 30 秒临时 OTP，永不暴露底层秘钥）**：当本机已授权的 AI 客户端显式调用时，返回当前 30 秒内有效的一次性 6 位数字码（`{ ok: true, code, remainingSeconds }`）；**底层 Base32 TOTP 原始秘钥、保险箱密码与浏览器明文 Cookie（`blockCookieExport: true`）在任何 MCP 工具下均严格隔离、不可读取**。
+2. **必须具备的本机用户授权（User Approval Required）**：
+   - 服务仅监听本机 `127.0.0.1:54388`，要求用户已在本机启动并登录梦真AI浏览器桌面端；
+   - 客户端默认强制开启本地密钥鉴权（`requireApiToken: true`，本地 `0600` 权限生成 `mz_local_<32-hex>` 令牌），必须由用户在客户端点击 **「一键绑定本机 AI 客户端」** 或手动配置 `MENGZHEN_API_TOKEN`（`X-Api-Key` / `Bearer`）批准后方可连接（未授权请求直接返回 `HTTP 401`）；
+   - 用户亦可在 Claude Desktop / Cursor / Windsurf 等 MCP 宿主端对 `get_totp_code` 单独保留每次人工确认弹窗或将其禁用，仅开放 `fill_2fa_code` 盲填。

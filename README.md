@@ -106,9 +106,22 @@ npm run build
 | `navigate_page` / `batch_parallel` | 多窗口后台同时跳转相同或不同网址、异构任务并行执行（走底层 CDP 通道，不抢占物理鼠标） |
 | `inspect_page_elements` | 并发提取网页表单、按钮、下拉框与上传框结构，自动生成 `e1`/`e2` 快捷引用编号 |
 | `fill_input` / `select_option` / `click_element` | 拟人节奏并发输入、下拉选择与贝塞尔轨迹点击（内置支付/删店高危按钮防误触保护） |
-| `fill_2fa_code` / `get_totp_code` | 从环境加密保险箱动态计算 6 位 TOTP 2FA 验证码并盲填，全程不暴露原始秘钥 |
+| `fill_2fa_code` | **盲填模式（AI 读不到验证码）**：在本地守护进程内计算 6 位 TOTP 动态码并经 CDP 直接填入输入框，仅返回填充状态与剩余秒数，**不向 AI 返回验证码数字或原始秘钥** |
+| `get_totp_code` | **显式读码模式（需本机授权）**：经本机 `X-Api-Key` 鉴权通过后，返回当前 30 秒有效的 6 位一次性验证码（`code` + `remainingSeconds`），**绝不暴露底层 Base32 TOTP 原始秘钥** |
 | `upload_local_file` / `capture_page_screenshot` | 免系统弹窗注入本地商品图片/视频/表格，后台静默并发截取多窗口画面 |
 | `arrange_windows` / `start_cookie_warmer` | 多窗口网格自动并排平铺；新号首方 Cookie 预热与老号零点击保活 |
+
+### 3. MCP 安全授权与 2FA TOTP 读码边界说明
+
+为保障多账号资产安全，**梦真AI浏览器 MCP** 对一次性动态验证码（TOTP 2FA）实行严格的**“盲填 / 读码物理分离”**与**多重本机用户授权门禁**（英文完整说明同步见 [`README_EN.md#3-security-user-approval-and-2fa-totp-access-model`](./README_EN.md#3-security-user-approval-and-2fa-totp-access-model)）：
+
+1. **连接的 AI Agent 能否读取到一次性验证码？（Can the connected agent read a one-time code?）**
+   - **`fill_2fa_code`（默认推荐 · 盲填模式，Agent 无法读取验证码）**：本地客户端直接在浏览器输入框内完成填充，MCP 仅返回 `{ ok: true, filled2FA: true, validSecondsLeft, target }`，**连接的 AI Agent 既看不到 6 位一次性验证码，也拿不到底层 TOTP 秘钥**。
+   - **`get_totp_code`（显式读取 30 秒临时码，Agent 可读当前 6 位临时 OTP，但永不可读底层秘钥）**：仅在已获本机授权的 Agent 显式调用该工具时，返回当前 30 秒有效的 `{ ok: true, code, remainingSeconds }` 一次性数字码；**底层 Base32 TOTP 原始秘钥、保险箱明文密码与浏览器原始 Cookie（默认开启 `blockCookieExport: true`）在任何 MCP 接口中均彻底隔离、永不返回**。
+2. **需要什么样的用户授权与批准？（What user approval is required?）**
+   - **本机桌面端登录态门禁（`127.0.0.1:54388`）**：MCP 服务仅桥接本机回环地址（无远程云端中转），必须由用户在本机启动桌面客户端并登录账号后方可响应；未登录或关闭客户端时拒绝一切工具调用。
+   - **默认强制本机 API 密钥鉴权（`requireApiToken: true`）**：客户端首次启动即默认开启鉴权锁并生成本机专属随机密钥（`mz_local_<32位随机十六进制>`，本地 `0600` 权限存储）。必须由用户在客户端 **「系统设置 → 多内核引擎与 API」** 中点击 **「一键绑定本机 AI 客户端」** 或手动配置 `MENGZHEN_API_TOKEN`（`X-Api-Key` / `Bearer`）授权后，AI 客户端才能调用；未授权请求一律返回 `HTTP 401 Unauthorized`。
+   - **单环境保险箱显式配置 + 宿主 AI 客户端逐次审批**：仅管理员主动录入过 2FA 秘钥的环境可生成动态码；且由于 `fill_2fa_code` 与 `get_totp_code` 为两个独立 MCP 工具，用户可在 Claude Desktop / Cursor / Windsurf 等宿主客户端中开启调用确认弹窗（或单独禁用 `get_totp_code`、仅允许 `fill_2fa_code` 盲填），配合本地默认开启的 `blockHighRiskActions: true` 高危动作拦截护栏确保全程可控。
 
 ---
 
@@ -234,7 +247,7 @@ with sync_playwright() as p:
 | **IPFoxy** | 全球 220+ 地区高纯净独享静态住宅 ISP、独享数据中心与动态住宅（客户端支持 Open API 一键同步） | 专属码 `mengzhen` + 免费试用流量 | [官方合作入口](https://www.ipfoxy.com/invite/mengzhen) · [双端图文教程](https://www.mengzhen.net/guides/ipfoxy-static-residential-proxy-setup) |
 | **Novproxy** | 1 亿+ 海外真实住宅 IP（**动态流量永不过期**，$0.5/GB 起）与高纯净静态住宅 ISP | 9 折码 `vip999` + 500M 测试流量 | [官方合作入口](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [双端图文教程](https://www.mengzhen.net/guides/novproxy-residential-static-isp-proxy-setup) |
 | **IPRoyal** | 覆盖 195 国动态住宅代理（**流量永不清零**，$1.75/GB 起，支持城市级粘性会话）与独享静态 ISP（$2.04/条起） | 1GB / 单条静态 ISP 低门槛灵活起购 | [官方合作入口](https://iproyal.com/?r=mengzhen) · [双端图文教程](https://www.mengzhen.net/guides/iproyal-residential-static-isp-proxy-setup) |
-| **Proxy-Seller** | 覆盖 220+ 国静态住宅 ISP（**支持 1 条 IP / 1 周灵活短租**，批量 $0.98/IP 起）、独享 IPv4/IPv6 与动态住宅，**单 IP 并发 HTTP(S)+SOCKS5 双端口**（客户端支持 API v2 一键同步） | 9 折码 `AFYWTV_165781`（全品类立减 10%） | [官方合作入口](https://proxy-seller.com/?partner=6EFD452B20494B57) · [双端图文教程](https://www.mengzhen.net/guides/proxy-seller-static-isp-residential-proxy-setup) |
+| **Proxy-Seller** | 覆盖 220+ 国静态住宅 ISP（**支持 1 条 IP / 1 周灵活短租**，批量 $0.98/IP 起）、独享 IPv4/IPv6 与动态住宅，**单 IP 并发 HTTP(S)+SOCKS5 双端口**（客户端支持 API v2 一键同步） | 85 折码 `MENGZHEN`（全品类立减 15%） | [官方合作入口](https://proxy-seller.com/?partner=6EFD452B20494B57) · [双端图文教程](https://www.mengzhen.net/guides/proxy-seller-static-isp-residential-proxy-setup) |
 | **Webshare** | 全球 400 万+ 开发者使用的自助代理平台，**注册免绑卡送 10 条永久免费静态 IP（1GB/月）**，同时提供 Comcast/AT&T 静态住宅 ISP（$6/月起）与 195 国动态住宅（客户端支持 API v2 一键同步） | 免绑卡永久免费 10 条静态 IP + 100 条包 $2.99/月起 | [官方合作入口](https://www.webshare.io/?referral_code=k5kd5g8nblfe) · [双端图文教程](https://www.mengzhen.net/guides/webshare-free-static-residential-proxy-setup) |
 
 ---

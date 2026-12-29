@@ -106,7 +106,21 @@ Explore our official listing on [Glama MCP Servers](https://glama.ai/mcp/servers
 - **Profile Lifecycle**: `list_profiles`, `open_browser`, `close_browser`, `arrange_windows`, `start_cookie_warmer`
 - **Parallel Navigation & Batch Execution**: `navigate_page`, `batch_parallel`
 - **Background CDP Virtual DOM Interaction**: `inspect_page_elements`, `click_element`, `fill_input`, `select_option`, `upload_local_file`, `capture_page_screenshot`
-- **Encrypted 2FA Vault**: `fill_2fa_code`, `get_totp_code`
+- **Encrypted 2FA Vault**:
+  - `fill_2fa_code` *(Blind autofill — agent **cannot** read the code or TOTP secret)*
+  - `get_totp_code` *(Ephemeral 30s 6-digit OTP read — requires explicit local user authorization; raw TOTP secret is **never** exposed)*
+
+### 3. Security, User Approval, and 2FA TOTP Access Model
+
+To protect multi-account credentials, **MengZhen AI Browser MCP** strictly separates **blind DOM autofill** from **ephemeral one-time code retrieval** and enforces multi-layer local user authorization:
+
+1. **Can the connected AI agent read one-time codes (`fill_2fa_code` vs. `get_totp_code`)?**
+   - **`fill_2fa_code` (Blind Autofill — Agent CANNOT Read Code)**: Computes the 6-digit RFC 6238 TOTP code inside the local MengZhen desktop daemon and injects it directly into the target page input over CDP. The tool returns only `{ ok: true, filled2FA: true, validSecondsLeft, target }` — **neither the 6-digit one-time code nor the underlying TOTP secret is returned to the connected agent**.
+   - **`get_totp_code` (Ephemeral OTP Read — Agent CAN Read Temporary 6-Digit Code, NEVER Secret)**: When explicitly invoked by an authorized agent, returns `{ ok: true, code: "<6-digit OTP>", remainingSeconds }` (a short-lived 30-second one-time code) for verification flows where the agent must pass the OTP. **The underlying Base32 TOTP secret key, saved vault passwords, and raw browser cookies (`blockCookieExport: true` by default) are never readable or exported through any MCP tool.**
+2. **What user approval and local authorization are required?**
+   - **Active Signed-In Local Desktop Session (`127.0.0.1:54388`)**: `mengzhen-ai-browser-mcp` is a local-only stdio bridge to `http://127.0.0.1:54388/mcp` (no cloud relay). A human user must install, launch, and sign in to the MengZhen AI Browser desktop app on the same machine; locked or signed-out states reject all tool calls.
+   - **Mandatory Local API Token (`requireApiToken: true` by default)**: On first launch, the desktop app enables `requireApiToken: true` and generates a 128-bit random token (`mz_local_<32-hex>`, `0600` local file permissions). The user must explicitly approve an AI client either by clicking **"One-Click Bind Local AI Client"** in **System Settings → Multi-Kernel & Local API** or by manually provisioning `MENGZHEN_API_TOKEN` (`X-Api-Key` / `Bearer`). Unauthorized requests fail with `HTTP 401 Unauthorized`.
+   - **Per-Profile Opt-In Vault & MCP Host Tool Approval**: TOTP generation only works on profiles where the workspace owner explicitly configured a TOTP key in the encrypted vault. Because `fill_2fa_code` and `get_totp_code` are separate MCP tools, users can also enforce per-call human confirmation (or disable `get_totp_code` entirely while keeping `fill_2fa_code` enabled) in their MCP host client (Claude Desktop, Cursor, Windsurf, VS Code, etc.), alongside built-in local guardrails (`blockCookieExport: true`, `blockHighRiskActions: true`).
 
 ---
 
@@ -164,7 +178,7 @@ MengZhen AI Browser features **1-line smart proxy credential parsing (`HTTP / HT
 | **IPFoxy** | Dedicated Static Residential ISP, Datacenter & Rotating Residential proxies across 220+ regions (built-in 1-click Open API sync) | Promo code `mengzhen` + free trial perks | [Partner Link](https://www.ipfoxy.com/invite/mengzhen) · [Illustrated Guide](https://www.mengzhen.net/en/guides/ipfoxy-static-residential-proxy-setup) |
 | **Novproxy** | 100M+ ethical residential IPs (**non-expiring GB** from $0.50/GB) & dedicated Static Residential ISP | 10% OFF code `vip999` + 500 MB trial | [Partner Link](https://novproxy.com?kwd=tt-q&code=sqiramhym) · [Illustrated Guide](https://www.mengzhen.net/en/guides/novproxy-residential-static-isp-proxy-setup) |
 | **IPRoyal** | 195-country Residential proxies (**non-expiring traffic** from $1.75/GB, city targeting & 7-day sticky sessions) & dedicated Static ISP (from $2.04/IP) | Flexible entry from 1 GB or 1 Static ISP IP | [Partner Link](https://iproyal.com/?r=mengzhen) · [Illustrated Guide](https://www.mengzhen.net/en/guides/iproyal-residential-static-isp-proxy-setup) |
-| **Proxy-Seller** | 220+ countries Static Residential ISP (**1-IP / 1-week short-term rentals**, bulk from $0.98/IP), Dedicated IPv4 ($0.49+), IPv6 & Residential with **concurrent HTTP(S) + SOCKS5 dual ports** (1-click API v2 sync) | 10% OFF promo code `AFYWTV_165781` | [Partner Link](https://proxy-seller.com/?partner=6EFD452B20494B57) · [Illustrated Guide](https://www.mengzhen.net/en/guides/proxy-seller-static-isp-residential-proxy-setup) |
+| **Proxy-Seller** | 220+ countries Static Residential ISP (**1-IP / 1-week short-term rentals**, bulk from $0.98/IP), Dedicated IPv4 ($0.49+), IPv6 & Residential with **concurrent HTTP(S) + SOCKS5 dual ports** (1-click API v2 sync) | 15% OFF promo code `MENGZHEN` | [Partner Link](https://proxy-seller.com/?partner=6EFD452B20494B57) · [Illustrated Guide](https://www.mengzhen.net/en/guides/proxy-seller-static-isp-residential-proxy-setup) |
 | **Webshare** | Self-serve proxy platform trusted by 4M+ developers offering **10 forever-free static IPs (1 GB/mo, no credit card)**, Comcast/AT&T Static Residential ISP ($6/mo+), and 195-country Residential (1-click API v2 sync) | 10 Forever-Free Static IPs + 100-IP packs from $2.99/mo | [Partner Link](https://www.webshare.io/?referral_code=k5kd5g8nblfe) · [Illustrated Guide](https://www.mengzhen.net/en/guides/webshare-free-static-residential-proxy-setup) |
 
 ---
